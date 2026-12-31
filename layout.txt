@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ReworkMeter · AI production costs</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cutline · AI production costs</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f6f6f3;color:#212725;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1230px;padding:18px 4%;margin:auto}.row,header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:1px solid #dddfd9}b{font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}i{display:inline-block;width:32px;height:30px;background:repeating-linear-gradient(115deg,#14765b 0 6px,transparent 6px 9px);border-radius:8px}button,select,input,textarea{border:1px solid #dbded9;border-radius:9px;background:white;font:inherit;font-size:14px;padding:10px 13px;color:inherit;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#20755a;transform:translateY(-1px)}.dark{background:#1b4539;color:white;border-color:transparent}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.6px;margin:5px 0 0;line-height:1.25}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 12px}small,label,footer{font-size:13px;color:#67726e}section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:21px 0}article,dialog{background:white;border:1px solid #e2e5df;border-radius:20px;padding:23px;min-width:0;overflow-wrap:anywhere}dialog{width:min(550px,94vw)}dialog::backdrop{background:#12281b66;backdrop-filter:blur(4px)}.hero{background:#113c33;color:white;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;right:-20%;top:-95%;width:82%;height:145%;background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#9afec23b 9px 10px);transform:rotate(38deg)}.hero>*{position:relative}.hero small{color:#c1dad2}.money{font-size:clamp(34px,4vw,51px);letter-spacing:-2px;font-weight:600}.bar{display:flex;gap:3px;height:17px;overflow:hidden;border-radius:6px;margin:24px 0 17px}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.legend span{display:block;font-weight:600;font-size:19px}.legend small:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}.foot{border-top:1px solid #ffffff36;padding-top:15px;margin-top:20px}input[type=range]{width:100%;accent-color:#157958;padding:0;margin:16px 0}#extra{width:110px;font-size:18px;font-weight:600}.tag{font-size:12px;background:#e0f5eb;padding:4px 9px;border-radius:20px;color:#13674b}.warn{color:#994119;background:#fff0dd}#verdict{padding:12px 15px;border-radius:12px;font-size:15px;margin:14px 0}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid #eef0ec}th{font-size:12px;color:#67726e}td:last-child button{font-size:12px;padding:5px 10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}label>*{display:block;width:100%;margin-top:5px;color:#1f2826}footer{padding:18px 0}#msg,#err{color:#994119}textarea{width:100%;height:180px}summary{margin:14px 0}details{font-size:14px;color:#55605b} @media(max-width:800px){section{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}article{padding:17px}nav{gap:5px}button{font-size:13px}header{padding:14px}main{padding:12px}label{min-width:0}}
 </style>
@@ -13,11 +13,13 @@
 body{background:radial-gradient(ellipse 60% 42% at 50% 0,#dbedff,transparent),#f4f6f9;color:#141a29;--sub:#53617a;--line:#e6ebf2;font-family:"Segoe UI",system-ui,sans-serif}
 header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb}button,select{border-radius:30px;border-color:#e1e7f0;padding:10px 17px}i:before,i:after,i span{background:linear-gradient(#6ccaff,#1859f5)}i:before{background:#1649ce}i:after{background:#78caff}.dark{background:linear-gradient(#3688ff,#0756de);box-shadow:0 4px 12px #176af12e,inset 0 1px 2px #fff7}#type{color:#1c61cb}.hero{padding:10px 10px 18px;gap:0;background:white}.wallet{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 10% -2%,#bde6ff,transparent 48%),radial-gradient(ellipse at 90% 90%,#76c2ff,transparent 53%),linear-gradient(115deg,#68aaff,#286deb 61%,#3374f8);color:white;padding:28px 15px 48px;box-shadow:inset 0 0 2px 1px #ffffff80}.wallet:before,.wallet:after{content:'';position:absolute;z-index:-1;width:95%;height:140%;border-radius:50%;border:1px solid #fff4;box-shadow:0 -12px 60px #cdefff40,inset 3px 4px 32px #acd5ff77;bottom:-90%;transform:rotate(-18deg);left:25%}.wallet:after{left:-50%;bottom:-100%;transform:rotate(28deg)}.wallet h2{font-size:14px;font-weight:550;letter-spacing:.1px;text-shadow:0 1px 6px #063c9077}.wallet .money{font-size:clamp(37px,4vw,54px);line-height:1.28;font-weight:600;letter-spacing:-2px}.wallet .cap{font-size:14px;color:#fff}.wallet .badge{display:inline-grid;place-items:center;position:absolute;left:16px;top:16px;background:#ffffff38;border:1px solid #ffffff59;height:34px;width:34px;border-radius:50%}.legend{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-29px;background:transparent;align-items:start;gap:4px}.legend>div{display:flex;flex-direction:column;border:none;gap:1px;padding:0}.legend .coin{display:grid;place-items:center;box-shadow:0 3px 10px #163a6e12,inset 0 0 0 1px #ffffff88;border-radius:50%;height:55px;width:55px;border:4px solid white;background:var(--tint);color:var(--tone);margin-bottom:6px}.legend small:before{display:none}.legend span{font-size:18px}.hero .foot{padding:14px 4px 0;margin:16px 12px 0}.hero .foot small{font-size:13px}.sim{background:#fffeff}.pill{background:#eaf5ff;color:#105bc4}#verdict.warn{background:linear-gradient(118deg,#f1f7ff,#deecff);color:#14458c}.num{letter-spacing:-1px}#slider::-webkit-slider-thumb{background:#136cf3}#extra{background:#f3f6fc}.hero .legend small{text-align:center;font-size:13px}.costline{margin:14px 18px 0;display:flex;height:6px;border-radius:12px;overflow:hidden;gap:3px}.costline div{width:var(--size);background:var(--tone);transition:width .4s}.wrap{border-radius:13px}th{background:#f5f7fa}article{box-shadow:0 5px 24px #172f5508}h1{letter-spacing:-1.5px;font-weight:630}#nameplate{overflow-wrap:anywhere}.sim .row{gap:8px}@media(max-width:580px){.legend{grid-template-columns:1fr 1fr}.legend>div:nth-child(n+3){margin-top:9px}.hero .foot{justify-content:center}.hero .legend span{font-size:16px}.wallet .badge{display:none}.wallet{padding-inline:4px}.hero .foot small{font-size:12px}.sim{gap:14px}#projects{max-width:52vw}.sim label{font-size:12px}}
 </style>
-<!--HOME--><header><a class=brand href="#home" title="Back to homepage"><b><i><span></span></i>ReworkMeter</b></a><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
+<!--HOME--><header><a class=brand href="#home" title="Back to homepage"><b><i><span></span></i>Cutline</b></a><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
 <aside><div class=sideLabel>Studio</div>
 <a href="#workspace"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Overview</a>
 <a href="#history"><svg viewBox="0 0 24 24"><path d="M3 5H21V19H3ZM3 10H21M3 15H21M9 5V19"/></svg>Work history</a>
 <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H13"/></svg>Quote builder</a>
+<a href="#models"><svg viewBox="0 0 24 24"><path d="M3 5H15V19H3ZM15 10L21 6V18L15 14Z"/></svg>Model picker</a>
+<a href="#scope"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H10L4 21V4M7 9H17M7 12H13"/></svg>Client feedback</a>
 <div class=sideLabel>Resources</div><a href="#example" class=resource>How it works ↗</a><a href="#faq" class=resource>Help & FAQ ↗</a>
 <div class=sidefoot><strong>Local workspace</strong><br>Saved on this browser only.</div></aside>
 <main><div class=row><div><small id=type></small><h1 id=nameplate></h1></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button><button class=dark onclick="entry()">＋ Log work</button></nav></div><div id=msg role=status></div>
@@ -27,8 +29,36 @@ header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb
 <article><div class=row><h2>Where the money went</h2><small id=attempts></small></div><div id=breakdown></div></article>
 <article class=next><div class=row><h2>Next revision</h2><a href="#pricing">Edit estimate ↗</a></div><p id=hint></p><div id=quick></div><a class=launch href="#pricing">Build a quote →</a></article>
 </div>
-<div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
+<div class=shortcuts><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
 </div>
+<article id=modelsView hidden>
+<div class=row><h2>Choose a video model</h2><a href="https://docs.dev.runwayml.com/guides/pricing/" target=_blank rel=noopener>Check Runway API rates ↗</a></div>
+<p>Compare the cost of getting one usable shot. Change the number of paid attempts for each model to reflect how often you need another take.</p>
+<div id=brief>
+<label>Starting point<select id=sourceKind><option value=image>First frame</option><option value=text>Text prompt</option></select></label>
+<label>Generated audio<select id=audioKind><option value=no>Not needed</option><option value=yes>Required</option></select></label>
+<label>Usable length<select id=seconds><option value=4>4 seconds</option><option value=6>6 seconds</option><option value=8 selected>8 seconds</option></select></label>
+<label>Review min / take<input type=number id=minutes min=0 max=600 step=.5 value=2></label>
+<label>Hourly cost · USD<input type=number id=wage min=0 max=10000 step=.01 value=30></label>
+</div>
+<div id=pick aria-live=polite></div>
+<div id=choices></div>
+<p id=advice></p>
+<button class=dark id=usePlan>Use estimate in quote →</button>
+<p><small>USD estimates for standard landscape clips via Runway API, checked 31 Dec 2026. One credit is $0.01. Subscription plans, taxes, upscaling, creating a first frame and post-production are excluded. Model links open the creators’ sites. Check availability and rates before spending.</small></p>
+</article>
+<article id=scopeView hidden>
+<div class=row><h2>Which edits fit the fee?</h2><button id=exampleNotes>Try sample feedback</button></div>
+<p>Paste one change per line, in priority order. We look for exact shot titles and suggest what each edit might cost from its last round. Review each estimate before sharing.</p>
+<textarea id=notes aria-label="Client feedback" maxlength=4000 placeholder="Shorten the opening shot by two seconds."></textarea>
+<div class=row><small>Processed here. Feedback clears when you reload or switch projects.</small><button class=dark id=analyze>Estimate changes →</button></div>
+<p id=scopeError role=status></p>
+<div id=results hidden>
+<div id=edits></div>
+<div class=row><button id=allEdits>Include all</button><button id=fit>Fit current fee</button><small>Fits each change in order, skipping edits that exceed the budget.</small></div>
+<div id=decision aria-live=polite></div>
+<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button class=dark id=proposal>Preview client options</button></div>
+</div></article>
 <div id=pricingView hidden><div class=analytics>
 <article class=sim><div class=row><h2>Price the next edit</h2><span class=pill id=current></span></div>
 <div class=row><label for=extra id=currency>Estimated cost</label><input id=extra type=number min=0 max=10000000 step=.01></div>
@@ -56,6 +86,7 @@ function save(){
  R=calc();try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
 $('reset').onclick=()=>{if(p.demo&&confirm('Restore the sample data? Edits to this sample will be lost.')){Object.assign(p,{name:'Sundown / Launch film',fee:800,margin:40,currency:'USD',extra:150,rows:parse(sampleText)});render()}}
 function render(){
+ resetScope();showModels()
  $('reset').hidden=!p.demo
  save()
  $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')

@@ -65,13 +65,15 @@ $('tryCost').oninput=tryPrice
 tryPrice()
 function route(){
  const active=location.hash||'#home'
- const dash=['#workspace','#pricing','#history'].includes(active)
+ const dash=['#workspace','#pricing','#history','#scope','#models'].includes(active)
+ $('modelsView').hidden=active!=='#models'
+ $('scopeView').hidden=active!=='#scope'
  $('overviewView').hidden=active!=='#workspace'
  $('pricingView').hidden=active!=='#pricing'
  $('historyView').hidden=active!=='#history'
  document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('selected',a.hash===active))
  $('home').hidden=dash;$('studio').hidden=!dash
- document.title=dash?'Studio · ReworkMeter':'ReworkMeter · Pricing for AI video studios'
+ document.title=dash?'Studio · Cutline':'Cutline · Pricing for AI video studios'
  const target=$(location.hash.slice(1))
  if(dash||!target)window.scrollTo(0,0)
  else target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})

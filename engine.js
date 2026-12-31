@@ -54,3 +54,47 @@ function parse(text){
 }
 function csv(rows){return [fields,...rows.map(r=>fields.map(f=>'"'+String(r[f]).replaceAll('"','""')+'"'))].map(a=>a.join(',')).join('\r\n')}
 if(typeof module!=='undefined')module.exports={parse,report,costs,csv}
+/* Match complete shot titles only. The latest round includes all its retries. */
+function shotHistory(rows){
+ const shots=new Map()
+ for(const row of rows){
+  const key=row.deliverable.toLowerCase()
+  const previous=shots.get(key)
+  if(!previous||previous.round<row.round)shots.set(key,{title:row.deliverable,round:row.round,amount:0,ids:[]})
+  const shot=shots.get(key)
+  if(shot.round===row.round){shot.amount+=costs(row).total;shot.ids.push(row.id)}
+ }
+ return [...shots.values()]
+}
+function matchFeedback(text,shots){
+ const normalize=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+ return text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{
+  const matches=shots.filter(s=>normalize(s.title).length>2&&normalize(line).includes(normalize(s.title)))
+  const shot=matches.length===1?matches[0]:null
+  return {line,amount:shot?.amount??null,shot:shots.indexOf(shot),included:true}
+ })
+}
+function fitChanges(items,limit){
+ let left=limit
+ const selected=new Set()
+ for(const [i,item] of items.entries())if(item.amount!==null&&item.amount<=left){
+  selected.add(i);left-=item.amount
+ }
+ return selected
+}
+const catalog=[
+ ['Gen-4 Turbo',5,0,'https://runwayml.com/'],
+ ['Gen-4.5',12,0,'https://runwayml.com/research/introducing-runway-gen-4.5'],
+ ['Veo 3.1 Fast',10,15,'https://deepmind.google/models/veo/'],
+ ['Veo 3.1',20,40,'https://deepmind.google/models/veo/']
+]
+function compareModels(kind,audio,seconds,minutes,wage,attempts){
+ return catalog.flatMap(([name,silent,sound,url],i)=>{
+  if((kind==='text'&&i===0)||(audio&&!sound))return []
+  const duration=i===0?(seconds<=5?5:10):seconds
+  const rate=audio?sound:silent
+  const generation=duration*rate,review=Math.round(minutes*wage*100/60)
+  return [{i,name,url,duration,rate,generation,review,total:(generation+review)*attempts[i],attempts:attempts[i]}]
+ })
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{shotHistory,matchFeedback,fitChanges,compareModels})

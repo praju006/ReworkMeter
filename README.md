@@ -1,5 +1,9 @@
-# ReworkMeter
-Price the next AI video revision using the actual cost of previous work.
+# Cutline
+Plan the cost of an AI video shot and negotiate revisions using actual production history. The original ReworkMeter URL and local storage key remain compatible.
+
+**Try Client feedback → Try sample feedback → Fit current fee.** The opening shot and end card cost $100 (including a rejected take) and $80 in their most recent rounds. With $90 left, keep the end card change in scope or propose $150 extra for both. Preview and download both alternatives. Exact title matching is local, with editable costs and manual fallback. Matching does not interpret contracts. The fit button walks in priority order and skips edits that exceed remaining budget.
+
+**Try Model picker.** Compare video generation plus review time using [Runway API pricing](https://docs.dev.runwayml.com/guides/pricing/). Adjust the attempt counts to see when the cheaper API loses its advantage. Rates are a snapshot, not live quotes. Gen-4 Turbo plans use conservative 5 or 10 second clips. No generation requests are sent.
 
 [Open the interactive demo](https://praju006.github.io/ReworkMeter/) · [Sample CSV](sample.csv)
 

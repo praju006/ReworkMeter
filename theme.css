@@ -173,3 +173,26 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 #studio header nav{width:100%}#studio #projects{max-width:60vw}
 .intro h1{font-size:8.1vw}
 }
+#studio #scopeView,#studio #modelsView,.shortcuts{margin-top:22px}
+#scopeView p,#modelsView p{color:#465873;line-height:1.65}
+#notes,#clientText{width:100%;min-height:94px;resize:vertical;padding:14px;margin:8px 0 14px;font:inherit}
+#clientText{height:45vh}
+.editLine,.modelRow{display:grid;grid-template-columns:1fr minmax(140px,30%) 18%;gap:14px;align-items:center;border-top:1px solid var(--line);padding:15px 5px;overflow-wrap:anywhere}
+.editLine input[type=checkbox]{display:inline;width:17px;height:17px;margin:0 6px 0 0;vertical-align:middle}
+.editLine label:first-child{font-size:15px;color:#16223c;font-weight:600}
+.editLine select,.editLine input,.modelRow input,#brief select,#brief input{width:100%;min-width:0;padding:10px;border:1px solid #dce5f4;border-radius:10px;background:white}
+.editLine small,.modelRow small{display:block;margin-top:6px}
+#pick,#decision{background:linear-gradient(125deg,#e4eeff,#f1f8ff);padding:22px;border-radius:16px;margin:22px 0}
+#pick h2{font-size:25px;margin:4px 0;color:#134cbd}
+.compare,#brief{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.compare strong{display:block;font-size:22px;letter-spacing:-.04em}
+#decision p{margin-bottom:0}
+#brief{grid-template-columns:repeat(5,1fr)}
+.modelRow{grid-template-columns:1fr 100px 18%;padding:14px}
+.modelRow strong{text-align:right;font-size:18px}
+.modelRow.best{border:1px solid #8dbae9;background:#f5faff;border-radius:14px}
+.shortcuts{display:flex;gap:16px;flex-wrap:wrap}
+.shortcuts a,.scopeLink{background:#e4eeff;padding:12px 18px;border-radius:12px}
+.scopeLink{display:inline-block;margin-bottom:24px;color:#1352cc;font-weight:700}
+@media(max-width:1150px){aside{flex-wrap:wrap}}
+@media(max-width:850px){.compare,#brief{grid-template-columns:1fr 1fr}.editLine,.modelRow{grid-template-columns:1fr 1fr}.editLine label:first-child,.modelRow>div{grid-column:1/-1}.modelRow{padding:12px}.actions{flex-wrap:wrap}.compare strong{font-size:18px}}

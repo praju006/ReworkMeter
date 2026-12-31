@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ReworkMeter · AI production costs</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cutline · AI production costs</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f6f6f3;color:#212725;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1230px;padding:18px 4%;margin:auto}.row,header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:1px solid #dddfd9}b{font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}i{display:inline-block;width:32px;height:30px;background:repeating-linear-gradient(115deg,#14765b 0 6px,transparent 6px 9px);border-radius:8px}button,select,input,textarea{border:1px solid #dbded9;border-radius:9px;background:white;font:inherit;font-size:14px;padding:10px 13px;color:inherit;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#20755a;transform:translateY(-1px)}.dark{background:#1b4539;color:white;border-color:transparent}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.6px;margin:5px 0 0;line-height:1.25}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 12px}small,label,footer{font-size:13px;color:#67726e}section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:21px 0}article,dialog{background:white;border:1px solid #e2e5df;border-radius:20px;padding:23px;min-width:0;overflow-wrap:anywhere}dialog{width:min(550px,94vw)}dialog::backdrop{background:#12281b66;backdrop-filter:blur(4px)}.hero{background:#113c33;color:white;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;right:-20%;top:-95%;width:82%;height:145%;background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#9afec23b 9px 10px);transform:rotate(38deg)}.hero>*{position:relative}.hero small{color:#c1dad2}.money{font-size:clamp(34px,4vw,51px);letter-spacing:-2px;font-weight:600}.bar{display:flex;gap:3px;height:17px;overflow:hidden;border-radius:6px;margin:24px 0 17px}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.legend span{display:block;font-weight:600;font-size:19px}.legend small:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}.foot{border-top:1px solid #ffffff36;padding-top:15px;margin-top:20px}input[type=range]{width:100%;accent-color:#157958;padding:0;margin:16px 0}#extra{width:110px;font-size:18px;font-weight:600}.tag{font-size:12px;background:#e0f5eb;padding:4px 9px;border-radius:20px;color:#13674b}.warn{color:#994119;background:#fff0dd}#verdict{padding:12px 15px;border-radius:12px;font-size:15px;margin:14px 0}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid #eef0ec}th{font-size:12px;color:#67726e}td:last-child button{font-size:12px;padding:5px 10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}label>*{display:block;width:100%;margin-top:5px;color:#1f2826}footer{padding:18px 0}#msg,#err{color:#994119}textarea{width:100%;height:180px}summary{margin:14px 0}details{font-size:14px;color:#55605b} @media(max-width:800px){section{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}article{padding:17px}nav{gap:5px}button{font-size:13px}header{padding:14px}main{padding:12px}label{min-width:0}}
 </style>
@@ -188,16 +188,39 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 #studio header nav{width:100%}#studio #projects{max-width:60vw}
 .intro h1{font-size:8.1vw}
 }
+#studio #scopeView,#studio #modelsView,.shortcuts{margin-top:22px}
+#scopeView p,#modelsView p{color:#465873;line-height:1.65}
+#notes,#clientText{width:100%;min-height:94px;resize:vertical;padding:14px;margin:8px 0 14px;font:inherit}
+#clientText{height:45vh}
+.editLine,.modelRow{display:grid;grid-template-columns:1fr minmax(140px,30%) 18%;gap:14px;align-items:center;border-top:1px solid var(--line);padding:15px 5px;overflow-wrap:anywhere}
+.editLine input[type=checkbox]{display:inline;width:17px;height:17px;margin:0 6px 0 0;vertical-align:middle}
+.editLine label:first-child{font-size:15px;color:#16223c;font-weight:600}
+.editLine select,.editLine input,.modelRow input,#brief select,#brief input{width:100%;min-width:0;padding:10px;border:1px solid #dce5f4;border-radius:10px;background:white}
+.editLine small,.modelRow small{display:block;margin-top:6px}
+#pick,#decision{background:linear-gradient(125deg,#e4eeff,#f1f8ff);padding:22px;border-radius:16px;margin:22px 0}
+#pick h2{font-size:25px;margin:4px 0;color:#134cbd}
+.compare,#brief{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.compare strong{display:block;font-size:22px;letter-spacing:-.04em}
+#decision p{margin-bottom:0}
+#brief{grid-template-columns:repeat(5,1fr)}
+.modelRow{grid-template-columns:1fr 100px 18%;padding:14px}
+.modelRow strong{text-align:right;font-size:18px}
+.modelRow.best{border:1px solid #8dbae9;background:#f5faff;border-radius:14px}
+.shortcuts{display:flex;gap:16px;flex-wrap:wrap}
+.shortcuts a,.scopeLink{background:#e4eeff;padding:12px 18px;border-radius:12px}
+.scopeLink{display:inline-block;margin-bottom:24px;color:#1352cc;font-weight:700}
+@media(max-width:1150px){aside{flex-wrap:wrap}}
+@media(max-width:850px){.compare,#brief{grid-template-columns:1fr 1fr}.editLine,.modelRow{grid-template-columns:1fr 1fr}.editLine label:first-child,.modelRow>div{grid-column:1/-1}.modelRow{padding:12px}.actions{flex-wrap:wrap}.compare strong{font-size:18px}}
 </style><div id=home>
 <div id=vista>
-<header><a class=brand href="#home"><b><i><span></span></i>ReworkMeter</b></a>
+<header><a class=brand href="#home"><b><i><span></span></i>Cutline</b></a>
 <nav><a href="#tools">What we offer</a><a href="#example">How it works</a><a href="#faq">FAQ</a></nav>
 <a class=launch href="#workspace">Open dashboard <span>↗</span></a></header>
 <div class=intro>
 <div class=eyebrow><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 10H21M7 10L11 4M14 10L18 4M10 13L14 15L10 17Z"/></svg> For AI video studios</div>
 <h1>What should you charge<br>for <em>one more edit?</em></h1>
-<p>Track AI credits and editing time on every take. See exactly what to charge for revisions to keep your profit on target.</p>
-<div class=actions><a class=launch href="#workspace">Explore dashboard <span>→</span></a><a class=ghost href="#example">See the math ↓</a></div>
+<p>Compare video models before you render. Turn client feedback into a list of edits you can afford and a quote for the rest.</p>
+<div class=actions><a class=launch href="#workspace">Explore dashboard <span>→</span></a><a class=ghost href="#models">Compare models ↗</a></div>
 </div>
 <div class=glass>
 <div class=row><div><div class=filmname><span></span> Sundown &nbsp; / &nbsp; Sample film</div><strong>$800 project</strong> · 40% profit target</div><div class=price><small>Charge extra</small><output id=tryFee></output></div></div>
@@ -206,7 +229,7 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <div id=reason aria-live=polite></div>
 </div></div>
 <div class=story>
-<div id=tools>
+<div id=tools><a href="#scope" class=scopeLink>Try pricing a client’s feedback →</a>
 <div class=kicker>What we offer</div><h2>From first take to <em>final quote.</em></h2>
 <div class=offer>
 <div><div class=visual><div class=takes><span>Take 01 <strong>$45</strong></span><span>Take 02 <strong>$55</strong></span></div></div><h3>Track every attempt</h3><p>Log your AI spend and the minutes spent reviewing and fixing each take. Include rejected versions so their cost never disappears.</p></div>
@@ -219,14 +242,16 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <details><summary>Can I use my own projects?</summary>Yes. Open the dashboard and select + Project. Enter your agreed fee, currency and desired profit percentage. Log the first take or import a CSV using the template.</details>
 <details><summary>Do I need to connect my AI tools?</summary>No. Enter the credits and price per thousand, or put a direct charge in Other. Nothing is pulled from your accounts.</details>
 <details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The export covers attempts only, so keep a separate record of your contract terms.</details>
-</div><footer class=row>ReworkMeter · XLR8 <a href="#home">Back to top ↑</a></footer></div>
+</div><footer class=row>Cutline · XLR8 <a href="#home">Back to top ↑</a></footer></div>
 </div>
 <div id=studio hidden>
-<header><a class=brand href="#home" title="Back to homepage"><b><i><span></span></i>ReworkMeter</b></a><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
+<header><a class=brand href="#home" title="Back to homepage"><b><i><span></span></i>Cutline</b></a><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
 <aside><div class=sideLabel>Studio</div>
 <a href="#workspace"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Overview</a>
 <a href="#history"><svg viewBox="0 0 24 24"><path d="M3 5H21V19H3ZM3 10H21M3 15H21M9 5V19"/></svg>Work history</a>
 <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H13"/></svg>Quote builder</a>
+<a href="#models"><svg viewBox="0 0 24 24"><path d="M3 5H15V19H3ZM15 10L21 6V18L15 14Z"/></svg>Model picker</a>
+<a href="#scope"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H10L4 21V4M7 9H17M7 12H13"/></svg>Client feedback</a>
 <div class=sideLabel>Resources</div><a href="#example" class=resource>How it works ↗</a><a href="#faq" class=resource>Help & FAQ ↗</a>
 <div class=sidefoot><strong>Local workspace</strong><br>Saved on this browser only.</div></aside>
 <main><div class=row><div><small id=type></small><h1 id=nameplate></h1></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button><button class=dark onclick="entry()">＋ Log work</button></nav></div><div id=msg role=status></div>
@@ -236,8 +261,36 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <article><div class=row><h2>Where the money went</h2><small id=attempts></small></div><div id=breakdown></div></article>
 <article class=next><div class=row><h2>Next revision</h2><a href="#pricing">Edit estimate ↗</a></div><p id=hint></p><div id=quick></div><a class=launch href="#pricing">Build a quote →</a></article>
 </div>
-<div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
+<div class=shortcuts><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
 </div>
+<article id=modelsView hidden>
+<div class=row><h2>Choose a video model</h2><a href="https://docs.dev.runwayml.com/guides/pricing/" target=_blank rel=noopener>Check Runway API rates ↗</a></div>
+<p>Compare the cost of getting one usable shot. Change the number of paid attempts for each model to reflect how often you need another take.</p>
+<div id=brief>
+<label>Starting point<select id=sourceKind><option value=image>First frame</option><option value=text>Text prompt</option></select></label>
+<label>Generated audio<select id=audioKind><option value=no>Not needed</option><option value=yes>Required</option></select></label>
+<label>Usable length<select id=seconds><option value=4>4 seconds</option><option value=6>6 seconds</option><option value=8 selected>8 seconds</option></select></label>
+<label>Review min / take<input type=number id=minutes min=0 max=600 step=.5 value=2></label>
+<label>Hourly cost · USD<input type=number id=wage min=0 max=10000 step=.01 value=30></label>
+</div>
+<div id=pick aria-live=polite></div>
+<div id=choices></div>
+<p id=advice></p>
+<button class=dark id=usePlan>Use estimate in quote →</button>
+<p><small>USD estimates for standard landscape clips via Runway API, checked 31 Dec 2026. One credit is $0.01. Subscription plans, taxes, upscaling, creating a first frame and post-production are excluded. Model links open the creators’ sites. Check availability and rates before spending.</small></p>
+</article>
+<article id=scopeView hidden>
+<div class=row><h2>Which edits fit the fee?</h2><button id=exampleNotes>Try sample feedback</button></div>
+<p>Paste one change per line, in priority order. We look for exact shot titles and suggest what each edit might cost from its last round. Review each estimate before sharing.</p>
+<textarea id=notes aria-label="Client feedback" maxlength=4000 placeholder="Shorten the opening shot by two seconds."></textarea>
+<div class=row><small>Processed here. Feedback clears when you reload or switch projects.</small><button class=dark id=analyze>Estimate changes →</button></div>
+<p id=scopeError role=status></p>
+<div id=results hidden>
+<div id=edits></div>
+<div class=row><button id=allEdits>Include all</button><button id=fit>Fit current fee</button><small>Fits each change in order, skipping edits that exceed the budget.</small></div>
+<div id=decision aria-live=polite></div>
+<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button class=dark id=proposal>Preview client options</button></div>
+</div></article>
 <div id=pricingView hidden><div class=analytics>
 <article class=sim><div class=row><h2>Price the next edit</h2><span class=pill id=current></span></div>
 <div class=row><label for=extra id=currency>Estimated cost</label><input id=extra type=number min=0 max=10000000 step=.01></div>
@@ -310,6 +363,50 @@ function parse(text){
 }
 function csv(rows){return [fields,...rows.map(r=>fields.map(f=>'"'+String(r[f]).replaceAll('"','""')+'"'))].map(a=>a.join(',')).join('\r\n')}
 if(typeof module!=='undefined')module.exports={parse,report,costs,csv}
+/* Match complete shot titles only. The latest round includes all its retries. */
+function shotHistory(rows){
+ const shots=new Map()
+ for(const row of rows){
+  const key=row.deliverable.toLowerCase()
+  const previous=shots.get(key)
+  if(!previous||previous.round<row.round)shots.set(key,{title:row.deliverable,round:row.round,amount:0,ids:[]})
+  const shot=shots.get(key)
+  if(shot.round===row.round){shot.amount+=costs(row).total;shot.ids.push(row.id)}
+ }
+ return [...shots.values()]
+}
+function matchFeedback(text,shots){
+ const normalize=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' '
+ return text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{
+  const matches=shots.filter(s=>normalize(s.title).length>2&&normalize(line).includes(normalize(s.title)))
+  const shot=matches.length===1?matches[0]:null
+  return {line,amount:shot?.amount??null,shot:shots.indexOf(shot),included:true}
+ })
+}
+function fitChanges(items,limit){
+ let left=limit
+ const selected=new Set()
+ for(const [i,item] of items.entries())if(item.amount!==null&&item.amount<=left){
+  selected.add(i);left-=item.amount
+ }
+ return selected
+}
+const catalog=[
+ ['Gen-4 Turbo',5,0,'https://runwayml.com/'],
+ ['Gen-4.5',12,0,'https://runwayml.com/research/introducing-runway-gen-4.5'],
+ ['Veo 3.1 Fast',10,15,'https://deepmind.google/models/veo/'],
+ ['Veo 3.1',20,40,'https://deepmind.google/models/veo/']
+]
+function compareModels(kind,audio,seconds,minutes,wage,attempts){
+ return catalog.flatMap(([name,silent,sound,url],i)=>{
+  if((kind==='text'&&i===0)||(audio&&!sound))return []
+  const duration=i===0?(seconds<=5?5:10):seconds
+  const rate=audio?sound:silent
+  const generation=duration*rate,review=Math.round(minutes*wage*100/60)
+  return [{i,name,url,duration,rate,generation,review,total:(generation+review)*attempts[i],attempts:attempts[i]}]
+ })
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{shotHistory,matchFeedback,fitChanges,compareModels})
 
 const sampleText="id,deliverable,round,source,outcome,credits,per1000,review,correction,rate,other\nT01,Opening shot,1,Studio A,Rejected,500,40,10,15,60,0\nT02,Opening shot,1,Studio A,Accepted,250,40,15,30,60,0\nT03,Product reveal,1,Studio B,Rejected,800,50,15,20,60,0\nT04,Product reveal,2,Studio B,Accepted,600,50,15,35,60,0\nT05,End card,1,Studio A,Review,500,40,10,25,60,0\nT06,End card,2,Studio A,Accepted,500,40,20,30,60,10\r\n"
 const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -321,6 +418,7 @@ function save(){
  R=calc();try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
 $('reset').onclick=()=>{if(p.demo&&confirm('Restore the sample data? Edits to this sample will be lost.')){Object.assign(p,{name:'Sundown / Launch film',fee:800,margin:40,currency:'USD',extra:150,rows:parse(sampleText)});render()}}
 function render(){
+ resetScope();showModels()
  $('reset').hidden=!p.demo
  save()
  $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')
@@ -407,6 +505,105 @@ function updateQuote(){
  $('math').innerHTML=[['Spent so far',money(R.parts.total)],['Estimated edit',money(R.projected-R.parts.total)],['Total after edit',money(R.projected)],['Original fee',money(R.price)],['Additional charge',money(R.quote)],['New client price',money(R.price+R.quote)]].map(([t,v])=>'<div class=row>'+t+'<strong>'+v+'</strong></div>').join('')
 }
 
+let changes=[],historyShots=[]
+function resetScope(){
+ changes=[];$('notes').value='';$('results').hidden=true;$('scopeError').textContent=''
+ $('exampleNotes').hidden=!p.demo
+}
+$('notes').oninput=()=>{$('results').hidden=true;$('scopeError').textContent=''}
+$('exampleNotes').onclick=()=>{
+ $('notes').value='Shorten the opening shot by two seconds.\nUse the new logo on the end card.'
+ analyzeFeedback()
+}
+$('analyze').onclick=analyzeFeedback
+function analyzeFeedback(){
+ historyShots=shotHistory(p.rows)
+ changes=matchFeedback($('notes').value,historyShots)
+ $('results').hidden=true
+ if(!changes.length||changes.length>30){$('scopeError').textContent='Enter 1 to 30 changes, one per line.';return}
+ $('scopeError').textContent=''
+ $('edits').innerHTML=changes.map((item,i)=>'<div class=editLine><label><input type=checkbox checked aria-label="Include change '+(i+1)+'"> '+esc(item.line)+'</label><div><select aria-label="Shot for change '+(i+1)+'"><option value="-1">Enter cost manually</option>'+historyShots.map((s,j)=>'<option value="'+j+'" '+(item.shot===j?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select><small></small></div><label>Cost · '+p.currency+'<input type=number min=0 step=.01 max=10000000 placeholder="Required"></label></div>').join('')
+ document.querySelectorAll('.editLine').forEach((row,i)=>{
+  const [check,input]=row.querySelectorAll('input'),select=row.querySelector('select'),note=row.querySelector('small'),item=changes[i]
+  check.onchange=()=>{item.included=check.checked;decide()}
+  select.onchange=()=>{
+   item.shot=+select.value
+   const shot=historyShots[item.shot]
+   item.amount=shot?.amount??null
+   note.textContent=shot?'Round '+shot.round+' · '+shot.ids.join(', ')+' · '+money(shot.amount):'No single match. Choose a shot or enter a cost.'
+   input.value=shot?(shot.amount/100).toFixed(2):''
+   decide()
+  }
+  input.oninput=()=>{item.amount=input.value&&input.checkValidity()?cents(+input.value):null;decide()}
+  select.onchange()
+ })
+ $('results').hidden=false
+}
+function selectChanges(fit){
+ const picked=fitChanges(changes,R.headroom)
+ document.querySelectorAll('.editLine input[type=checkbox]').forEach((el,i)=>el.checked=changes[i].included=!fit||picked.has(i))
+ decide()
+}
+$('allEdits').onclick=()=>selectChanges(false)
+$('fit').onclick=()=>selectChanges(true)
+function scopeCost(list){
+ const extra=list.reduce((sum,item)=>sum+item.amount,0)
+ if(extra>1e9)return null
+ return report(p.rows,p.fee,p.margin,extra/100)
+}
+function decide(){
+ const chosen=changes.filter(x=>x.included)
+ const valid=changes.every(x=>x.amount!==null)&&scopeCost(changes)
+ $('fit').disabled=!valid;$('proposal').disabled=!valid||!chosen.length
+ const box=$('decision')
+ if(!valid){box.textContent='Fill in all costs to compare options. Total must be at most 10 million.';return}
+ const result=scopeCost(chosen)
+ const counts=changes.map(x=>x.shot).filter(i=>i>=0)
+ const warning=counts.length!==new Set(counts).size?'Multiple changes use the same shot. Adjust estimates if they share a render.':''
+ const free=Math.max(0,R.headroom)
+ const line=(t,v)=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>'
+ box.innerHTML='<div class=compare>'+line('Available for edits',money(free))+line('Selected cost',money(result.projected-R.parts.total))+line('Margin if included',((R.price-result.projected)*100/R.price).toFixed(1)+'%')+line('Extra fee for '+p.margin+'% margin',money(result.quote))+'</div><p>'+(chosen.length?chosen.length+' of '+changes.length+' edits selected. '+(result.quote?'Proposed total '+money(result.price+result.quote)+'.':'These edits fit the current fee.'):'No edits fit this selection. Adjust costs or include a paid edit.')+' '+(R.headroom<0?'Existing work already exceeds the target. The fee includes this shortfall. ':'')+warning+'</p>'
+}
+$('proposal').onclick=()=>{
+ const chosen=changes.filter(x=>x.included)
+ const option=(title,list)=>{
+  const result=scopeCost(list)
+  return title+'\n'+list.map(item=>'• '+item.line).join('\n')+'\nAdditional fee: '+money(result.quote)+'\nTotal: '+money(result.price+result.quote)
+ }
+ const text=p.name+' · Revision options ('+p.currency+')\n\n'+option('Requested changes',changes)+(chosen.length<changes.length?'\n\n'+option('Reduced scope',chosen):'')+'\n\nPlease confirm the scope and price before we begin.'
+ modal('Review before sharing','<small>Only your project title, feedback lines and prices are included. Remove any private details from the feedback.</small><textarea id=clientText></textarea><button type=button id=saveOptions>Download text</button>','Copy options',async()=>{await navigator.clipboard.writeText($('clientText').value);$('msg').textContent='Options copied.'})
+ $('clientText').value=text
+ $('saveOptions').onclick=()=>{const a=document.createElement('a');a.download='revision-options.txt';a.href=URL.createObjectURL(new Blob([$('clientText').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+
+const usd=c=>'$'+(c/100).toFixed(2)
+function setupModels(){
+ $('choices').innerHTML=catalog.map(([name,,,url],i)=>'<div class=modelRow><div><a href="'+url+'" target=_blank rel=noopener>'+name+' ↗</a><small></small></div><label>Paid takes<input id="tries'+i+'" type=number min=1 max=100 step=1 value=3></label><strong></strong></div>').join('')
+ $('modelsView').oninput=showModels
+}
+function showModels(){
+ const audio=$('audioKind').value==='yes',seconds=+$('seconds').value
+ const rows=compareModels($('sourceKind').value,audio,seconds,+$('minutes').value,+$('wage').value,catalog.map((_,i)=>+$('tries'+i).value))
+ document.querySelectorAll('.modelRow').forEach((el,i)=>el.hidden=!rows.some(r=>r.i===i))
+ const allowed=[$('minutes'),$('wage'),...rows.map(r=>$('tries'+r.i))].every(x=>x.value!==''&&x.checkValidity())
+ $('usePlan').hidden=!allowed||p.currency!=='USD'
+ $('advice').textContent=''
+ for(const row of rows){
+  const el=$('tries'+row.i).closest('.modelRow')
+  el.querySelector('small').textContent=row.duration+'s × '+usd(row.rate)+'/s'+(row.duration>seconds?' (trim to '+seconds+'s)':'')+(allowed?' + '+usd(row.review)+' review per take':'')
+  el.querySelector('strong').textContent=allowed?usd(row.total):'—'
+  el.classList.remove('best')
+ }
+ if(!allowed){$('pick').textContent='Enter valid review costs and 1–100 whole paid takes per model.';return}
+ const [best,next]=rows.sort((a,b)=>a.total-b.total)
+ $('tries'+best.i).closest('.modelRow').classList.add('best')
+ $('pick').innerHTML='<small>Lowest planned cost · '+rows.length+' compatible models</small><h2>'+best.name+' · '+usd(best.total)+'</h2>'+usd(best.generation*best.attempts)+' generation + '+usd(best.review*best.attempts)+' human review. '+(next.total>best.total?'Save '+usd(next.total-best.total)+' versus '+next.name+' at these attempt counts.':'Tied with '+next.name+'.')
+ const limit=Math.floor(next.total/(best.review+best.generation))
+ $('advice').textContent='Cost tip — '+best.name+' stays competitive through '+limit+' paid takes versus '+next.name+' at '+next.attempts+'. '+(best.attempts>1?'Avoiding one retry saves '+usd(best.review+best.generation)+'. ':'')+(audio?'If you already have a soundtrack, switch off generated audio and compare again.':'Approve the framing before rendering multiple variations.')+(p.currency!=='USD'?' Convert USD to '+p.currency+' manually before quoting.':'')
+ $('usePlan').onclick=()=>{$('extra').value=(best.total/100).toFixed(2);$('slider').max=Math.max(+$('slider').max,Math.ceil(best.total/100));scenario();location.hash='pricing'}
+}
+setupModels()
+
 render()
 /* Paint the sample film's landscape locally, including reflections and grain. */
 function panorama(){
@@ -475,13 +672,15 @@ $('tryCost').oninput=tryPrice
 tryPrice()
 function route(){
  const active=location.hash||'#home'
- const dash=['#workspace','#pricing','#history'].includes(active)
+ const dash=['#workspace','#pricing','#history','#scope','#models'].includes(active)
+ $('modelsView').hidden=active!=='#models'
+ $('scopeView').hidden=active!=='#scope'
  $('overviewView').hidden=active!=='#workspace'
  $('pricingView').hidden=active!=='#pricing'
  $('historyView').hidden=active!=='#history'
  document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('selected',a.hash===active))
  $('home').hidden=dash;$('studio').hidden=!dash
- document.title=dash?'Studio · ReworkMeter':'ReworkMeter · Pricing for AI video studios'
+ document.title=dash?'Studio · Cutline':'Cutline · Pricing for AI video studios'
  const target=$(location.hash.slice(1))
  if(dash||!target)window.scrollTo(0,0)
  else target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
