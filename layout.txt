@@ -20,16 +20,18 @@ header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb
 <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H13"/></svg>Quote builder</a>
 <a href="#models"><svg viewBox="0 0 24 24"><path d="M3 5H15V19H3ZM15 10L21 6V18L15 14Z"/></svg>Model picker</a>
 <a href="#scope"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H10L4 21V4M7 9H17M7 12H13"/></svg>Client feedback</a>
+<a href="#clients"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21V18Q10 10 17 18V21M19 5V11M16 8H22"/></svg>Clients</a>
+<a href="#billing"><svg viewBox="0 0 24 24"><path d="M5 2H15L20 7V22H5ZM14 2V8H20M9 12H16M9 16H15"/></svg>Invoices</a>
 <div class=sideLabel>Resources</div><a href="#example" class=resource>How it works ↗</a><a href="#faq" class=resource>Help & FAQ ↗</a>
 <div class=sidefoot><strong>Local workspace</strong><br>Saved on this browser only.</div></aside>
 <main><div class=row><div><small id=type></small><h1 id=nameplate></h1></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button><button class=dark onclick="entry()">＋ Log work</button></nav></div><div id=msg role=status></div>
-<div id=overviewView>
+<!--BILLING--><div id=overviewView>
 <div id=summary></div>
 <div class=analytics>
 <article><div class=row><h2>Where the money went</h2><small id=attempts></small></div><div id=breakdown></div></article>
 <article class=next><div class=row><h2>Next revision</h2><a href="#pricing">Edit estimate ↗</a></div><p id=hint></p><div id=quick></div><a class=launch href="#pricing">Build a quote →</a></article>
 </div>
-<div class=shortcuts><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
+<div class=shortcuts><a href="#clients">Onboard client ↗</a><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
 </div>
 <article id=modelsView hidden>
 <div class=row><h2>Choose a video model</h2><a href="https://docs.dev.runwayml.com/guides/pricing/" target=_blank rel=noopener>Check Runway API rates ↗</a></div>
@@ -57,7 +59,7 @@ header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb
 <div id=edits></div>
 <div class=row><button id=allEdits>Include all</button><button id=fit>Fit current fee</button><small>Fits each change in order, skipping edits that exceed the budget.</small></div>
 <div id=decision aria-live=polite></div>
-<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button class=dark id=proposal>Preview client options</button></div>
+<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button id=invoiceScope>Invoice selection</button><button class=dark id=proposal>Preview client options</button></div>
 </div></article>
 <div id=pricingView hidden><div class=analytics>
 <article class=sim><div class=row><h2>Price the next edit</h2><span class=pill id=current></span></div>
@@ -65,7 +67,7 @@ header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb
 <input type=range id=slider aria-label="Revision cost" min=0 step=1>
 <div class=row><small id=available></small><small id=margin></small></div>
 <div id=verdict></div><div class=row><button onclick="repeat()">Use last round</button><button class=dark id=quote onclick="quote()">Draft quote</button></div>
-</article><article><h2>How your quote adds up</h2><p id=terms></p><div id=math></div></article></div></div>
+</article><article><h2>How your quote adds up</h2><p id=terms></p><div id=math></div><button id=invoiceRevision onclick="billFromQuote()">Invoice revision →</button></article></div></div>
 <article id=historyView hidden><div class=row><h2>Work history</h2><nav><button onclick="template()">CSV template</button><button onclick="document.getElementById('file').click()">Import CSV</button><input type=file hidden accept=".csv" id=file><button onclick="download()">Export</button></nav></div>
 <p id=note></p><div class=wrap><table><thead><tr><th>Event</th><th>Deliverable</th><th>Round</th><th>Source</th><th>Outcome</th><th>AI spend</th><th>Review + fixes</th><th>Total</th><th>Details</th></tr></thead><tbody id=rows></tbody></table></div>
 <details><summary>Cost rules and import format</summary>
@@ -83,10 +85,10 @@ let p=store.projects[store.index],R
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:p.currency,maximumFractionDigits:2,minimumFractionDigits:2}).format(n/100)
 const calc=()=>report(p.rows,p.fee,p.margin,p.extra)
 function save(){
- R=calc();try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
+ R=calc();try{if((JSON.parse(localStorage.getItem("reworkmeter1")||"{}").billingVersion||0)!==(store.billingVersion||0)){$("msg").textContent="Billing changed in another tab. Reload before editing. Changes here are unsaved.";return}localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
 $('reset').onclick=()=>{if(p.demo&&confirm('Restore the sample data? Edits to this sample will be lost.')){Object.assign(p,{name:'Sundown / Launch film',fee:800,margin:40,currency:'USD',extra:150,rows:parse(sampleText)});render()}}
 function render(){
- resetScope();showModels()
+ resetScope();showModels();R=calc();resetBilling()
  $('reset').hidden=!p.demo
  save()
  $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')
@@ -100,8 +102,8 @@ function render(){
  $('note').textContent=p.rows.length?[...R.rounds].sort((a,b)=>a[0]-b[0]).map(([k,v])=>'Round '+k+' · '+money(v)).join('　 /　 '):'Log your first attempt or import a CSV.'
 }
 function scenario(){
- if(!$('extra').checkValidity()||!$('extra').value){$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
- $('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
+ if(!$('extra').checkValidity()||!$('extra').value){$('invoiceRevision').disabled=true;$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
+ $('invoiceRevision').disabled=false;$('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
  updateQuote()
  $('available').textContent=money(Math.abs(R.headroom))+(R.headroom>=0?' left to spend':' over target')
  $('margin').textContent='Profit without extra fee '+((R.price-R.projected)*100/R.price).toFixed(2)+'%'

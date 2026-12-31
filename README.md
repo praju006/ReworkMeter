@@ -58,3 +58,8 @@ Pricing hypotheses: one free project, $19/month solo for recurring use and edita
 
 ## Run
 Open index.html, or use Node 22 and run node serve.cjs from this directory, then visit http://127.0.0.1:4570. Edit layout.txt or engine.js and run node build.cjs. Run node test.cjs for calculations. For browser tests, install playwright-core and Edge and run node browser.cjs while the local server is running.
+
+## Clients and invoicing
+Open Clients → Onboard client. Paste labeled lines such as Client, Email, Project and Budget, then review the contact, currency and payment terms. Matching emails reuse a contact. Cutline drafts a kickoff message, calculates due dates, and tracks balances per currency. Link existing projects from Invoices before billing. Choose Invoice selection for the complete project including selected edits or Invoice revision for the additional fee only. Confirm the amount, save, then print or save PDF. Record payments that have actually arrived. Download a calendar reminder or copy a reminder draft for the remaining balance.
+
+All data stays in this browser. No automatic mail, accounting sync, payment processing or tax calculations. Calendar files need to be imported into a calendar. The ledger CSV does not back up CRM or invoice data. Save invoice PDFs separately. Use one tab when editing. Run node crm-test.cjs with the same setup as browser.cjs for synthetic intake, payment and PDF checks.

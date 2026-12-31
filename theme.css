@@ -196,3 +196,29 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 .scopeLink{display:inline-block;margin-bottom:24px;color:#1352cc;font-weight:700}
 @media(max-width:1150px){aside{flex-wrap:wrap}}
 @media(max-width:850px){.compare,#brief{grid-template-columns:1fr 1fr}.editLine,.modelRow{grid-template-columns:1fr 1fr}.editLine label:first-child,.modelRow>div{grid-column:1/-1}.modelRow{padding:12px}.actions{flex-wrap:wrap}.compare strong{font-size:18px}}
+#billingView,#clientsView{margin-top:22px}
+#business{padding:60px 0}
+#billingView .analytics{grid-template-columns:1fr 1fr;align-items:start}
+#billForm label{display:block;margin:14px 0;color:#344565}
+#billForm textarea,#letter,#intake{width:100%;min-height:80px;resize:vertical}
+#letter{min-height:230px}
+#billForm input,#billForm select,#billForm textarea{border-radius:10px;border:1px solid #d7e0ef;padding:10px;background:#f7faff}
+#billForm .confirmLine input{display:inline;width:auto;vertical-align:middle;margin:0 5px 0 0}
+#sheet{padding:26px 18px;margin-top:20px;background:linear-gradient(#eef5ff,white 170px);border:1px solid #dbe4f6;border-radius:12px;overflow-wrap:anywhere}
+#sheet p{white-space:pre-wrap;margin:6px 0 20px}
+#sheet hr{border:0;border-top:1px solid #dce6f4;margin:22px 0}
+#studio #sheet h2{font-size:24px;color:#1649ac}
+.clientCard,.billRow{border-top:1px solid #dee6f1;margin-top:17px;padding:18px 0 0;overflow-wrap:anywhere}
+.clientCard .row{margin:10px 0}
+#billError{color:#ad3030}
+@media(max-width:930px){#billingView .analytics{grid-template-columns:1fr}}
+@media print{
+body{background:white!important}
+body>*:not(#studio),#studio>*:not(main),#studio main>*:not(#billingView),#billingView>*:not(.analytics),#billingView .analytics>article:first-child,#billingView .analytics>article>.row,dialog{display:none!important}
+#studio,#studio main,#billingView,#billingView .analytics,#studio #billingView article,#sheet{display:block!important;background:white!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;animation:none!important}
+#sheet{font-size:12pt}
+}
+@media print{
+#studio #billingView>article,#studio #billingView .analytics>article:first-child,#studio #billingView .analytics>article>.row{display:none!important}
+}
+@media print{body:has(#billingView[hidden]) #studio,body:has(#studio[hidden]) #studio{display:none!important}}

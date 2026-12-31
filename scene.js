@@ -65,7 +65,9 @@ $('tryCost').oninput=tryPrice
 tryPrice()
 function route(){
  const active=location.hash||'#home'
- const dash=['#workspace','#pricing','#history','#scope','#models'].includes(active)
+ const dash=['#workspace','#pricing','#history','#scope','#models','#clients','#billing'].includes(active)
+ $('clientsView').hidden=active!=='#clients'
+ $('billingView').hidden=active!=='#billing'
  $('modelsView').hidden=active!=='#models'
  $('scopeView').hidden=active!=='#scope'
  $('overviewView').hidden=active!=='#workspace'

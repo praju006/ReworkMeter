@@ -211,6 +211,32 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 .scopeLink{display:inline-block;margin-bottom:24px;color:#1352cc;font-weight:700}
 @media(max-width:1150px){aside{flex-wrap:wrap}}
 @media(max-width:850px){.compare,#brief{grid-template-columns:1fr 1fr}.editLine,.modelRow{grid-template-columns:1fr 1fr}.editLine label:first-child,.modelRow>div{grid-column:1/-1}.modelRow{padding:12px}.actions{flex-wrap:wrap}.compare strong{font-size:18px}}
+#billingView,#clientsView{margin-top:22px}
+#business{padding:60px 0}
+#billingView .analytics{grid-template-columns:1fr 1fr;align-items:start}
+#billForm label{display:block;margin:14px 0;color:#344565}
+#billForm textarea,#letter,#intake{width:100%;min-height:80px;resize:vertical}
+#letter{min-height:230px}
+#billForm input,#billForm select,#billForm textarea{border-radius:10px;border:1px solid #d7e0ef;padding:10px;background:#f7faff}
+#billForm .confirmLine input{display:inline;width:auto;vertical-align:middle;margin:0 5px 0 0}
+#sheet{padding:26px 18px;margin-top:20px;background:linear-gradient(#eef5ff,white 170px);border:1px solid #dbe4f6;border-radius:12px;overflow-wrap:anywhere}
+#sheet p{white-space:pre-wrap;margin:6px 0 20px}
+#sheet hr{border:0;border-top:1px solid #dce6f4;margin:22px 0}
+#studio #sheet h2{font-size:24px;color:#1649ac}
+.clientCard,.billRow{border-top:1px solid #dee6f1;margin-top:17px;padding:18px 0 0;overflow-wrap:anywhere}
+.clientCard .row{margin:10px 0}
+#billError{color:#ad3030}
+@media(max-width:930px){#billingView .analytics{grid-template-columns:1fr}}
+@media print{
+body{background:white!important}
+body>*:not(#studio),#studio>*:not(main),#studio main>*:not(#billingView),#billingView>*:not(.analytics),#billingView .analytics>article:first-child,#billingView .analytics>article>.row,dialog{display:none!important}
+#studio,#studio main,#billingView,#billingView .analytics,#studio #billingView article,#sheet{display:block!important;background:white!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;animation:none!important}
+#sheet{font-size:12pt}
+}
+@media print{
+#studio #billingView>article,#studio #billingView .analytics>article:first-child,#studio #billingView .analytics>article>.row{display:none!important}
+}
+@media print{body:has(#billingView[hidden]) #studio,body:has(#studio[hidden]) #studio{display:none!important}}
 </style><div id=home>
 <div id=vista>
 <header><a class=brand href="#home"><b><i><span></span></i>Cutline</b></a>
@@ -238,10 +264,10 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 </div></div>
 <div id=example><div><div class=kicker>How it works</div><h2>Why charge <em>$100?</em></h2><p>Imagine you agreed to make a video for $800. You want to keep 40% as profit, so you can spend up to $480. You've spent $390. That leaves $90 for changes.</p><p>The client wants an edit that costs you $150. After the edit, you'll have spent $540. To keep 40% of the final price, divide $540 by 0.60. That's $900, or $100 above the original fee.</p><a href="#workspace" class=launch>Open dashboard ↗</a></div>
 <div class=receipt><h3>Sundown / Launch film</h3><div>AI credits <strong>$140</strong></div><div>Review and corrections <strong>$240</strong></div><div>Other costs <strong>$10</strong></div><div>New edit <strong>$150</strong></div><div>New total cost <strong>$540</strong></div><div>Updated client price <strong>$900</strong></div></div></div>
-<div id=faq><h2>Common questions</h2>
+<div id=business><div class=kicker>From brief to payment</div><h2>One place for <em>client work.</em></h2><p>Paste a client intake form, confirm the details and get a project with a kickoff draft. Turn approved work into a printable invoice, record payments and prepare reminders for the balance.</p><a href="#clients" class=launch>Open clients →</a></div><div id=faq><h2>Common questions</h2>
 <details><summary>Can I use my own projects?</summary>Yes. Open the dashboard and select + Project. Enter your agreed fee, currency and desired profit percentage. Log the first take or import a CSV using the template.</details>
 <details><summary>Do I need to connect my AI tools?</summary>No. Enter the credits and price per thousand, or put a direct charge in Other. Nothing is pulled from your accounts.</details>
-<details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The export covers attempts only, so keep a separate record of your contract terms.</details>
+<details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The CSV export covers attempts only. Save invoice PDFs separately, so keep a separate record of your contract terms.</details>
 </div><footer class=row>Cutline · XLR8 <a href="#home">Back to top ↑</a></footer></div>
 </div>
 <div id=studio hidden>
@@ -252,16 +278,40 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <a href="#pricing"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H13"/></svg>Quote builder</a>
 <a href="#models"><svg viewBox="0 0 24 24"><path d="M3 5H15V19H3ZM15 10L21 6V18L15 14Z"/></svg>Model picker</a>
 <a href="#scope"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H10L4 21V4M7 9H17M7 12H13"/></svg>Client feedback</a>
+<a href="#clients"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21V18Q10 10 17 18V21M19 5V11M16 8H22"/></svg>Clients</a>
+<a href="#billing"><svg viewBox="0 0 24 24"><path d="M5 2H15L20 7V22H5ZM14 2V8H20M9 12H16M9 16H15"/></svg>Invoices</a>
 <div class=sideLabel>Resources</div><a href="#example" class=resource>How it works ↗</a><a href="#faq" class=resource>Help & FAQ ↗</a>
 <div class=sidefoot><strong>Local workspace</strong><br>Saved on this browser only.</div></aside>
 <main><div class=row><div><small id=type></small><h1 id=nameplate></h1></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button><button class=dark onclick="entry()">＋ Log work</button></nav></div><div id=msg role=status></div>
+<div id=clientsView hidden>
+<article><div class=row><h2>Clients</h2><button class=dark onclick="onboard()">＋ Onboard client</button></div>
+<p>Turn an intake form into a contact, a project and a kickoff email. Billing activity updates each client's status here.</p>
+<div id=crmList></div></article>
+</div>
+<div id=billingView hidden>
+<article><div class=row><h2>Invoices</h2><button onclick="onboard(true)" id=linkClient>Link client</button></div>
+<div id=billList></div></article>
+<div class=analytics>
+<article><h2>Create an invoice</h2>
+<form id=billForm>
+<label>From · studio name<input id=sender required maxlength=100></label>
+<label>Client or company<input id=recipient required maxlength=100></label>
+<label>Issue date<input id=issued type=date required></label><label>Bill for<select id=basis><option value=base>Original project fee</option><option value=extra>Approved revision only</option><option value=both>Project + approved revision</option><option value=custom>Custom amount</option></select></label>
+<label>Description<textarea required maxlength=2000 id=description></textarea></label>
+<div class=pair><label id=amountLabel>Amount<input id=amount type=number min=.01 max=1000000000 step=.01 required></label><label>Due date<input type=date id=due required></label></div>
+<label>Payment instructions or notes<textarea maxlength=500 id=payNote placeholder="How should the client pay?"></textarea></label>
+<label class=confirmLine><input type=checkbox required id=approved> I confirmed this scope and amount with the client.</label>
+<small>Check the amount and any tax requirements. Saved invoices stay on this device. Nothing is sent automatically.</small>
+<p id=billError role=status></p><button class=dark>Save invoice</button></form></article>
+<article><div class=row><h2 id=paperTitle>Live preview</h2><button id=printInvoice hidden>Print / Save PDF</button></div><div id=sheet></div></article>
+</div></div>
 <div id=overviewView>
 <div id=summary></div>
 <div class=analytics>
 <article><div class=row><h2>Where the money went</h2><small id=attempts></small></div><div id=breakdown></div></article>
 <article class=next><div class=row><h2>Next revision</h2><a href="#pricing">Edit estimate ↗</a></div><p id=hint></p><div id=quick></div><a class=launch href="#pricing">Build a quote →</a></article>
 </div>
-<div class=shortcuts><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
+<div class=shortcuts><a href="#clients">Onboard client ↗</a><a href="#models">Compare video models ↗</a><a href="#scope">Price client feedback ↗</a></div><div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
 </div>
 <article id=modelsView hidden>
 <div class=row><h2>Choose a video model</h2><a href="https://docs.dev.runwayml.com/guides/pricing/" target=_blank rel=noopener>Check Runway API rates ↗</a></div>
@@ -289,7 +339,7 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <div id=edits></div>
 <div class=row><button id=allEdits>Include all</button><button id=fit>Fit current fee</button><small>Fits each change in order, skipping edits that exceed the budget.</small></div>
 <div id=decision aria-live=polite></div>
-<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button class=dark id=proposal>Preview client options</button></div>
+<div class=row><small>Check your agreed revision allowance before proposing a fee.</small><button id=invoiceScope>Invoice selection</button><button class=dark id=proposal>Preview client options</button></div>
 </div></article>
 <div id=pricingView hidden><div class=analytics>
 <article class=sim><div class=row><h2>Price the next edit</h2><span class=pill id=current></span></div>
@@ -297,7 +347,7 @@ aside a.selected,aside a:hover{background:#eaf1ff;color:#175de4}
 <input type=range id=slider aria-label="Revision cost" min=0 step=1>
 <div class=row><small id=available></small><small id=margin></small></div>
 <div id=verdict></div><div class=row><button onclick="repeat()">Use last round</button><button class=dark id=quote onclick="quote()">Draft quote</button></div>
-</article><article><h2>How your quote adds up</h2><p id=terms></p><div id=math></div></article></div></div>
+</article><article><h2>How your quote adds up</h2><p id=terms></p><div id=math></div><button id=invoiceRevision onclick="billFromQuote()">Invoice revision →</button></article></div></div>
 <article id=historyView hidden><div class=row><h2>Work history</h2><nav><button onclick="template()">CSV template</button><button onclick="document.getElementById('file').click()">Import CSV</button><input type=file hidden accept=".csv" id=file><button onclick="download()">Export</button></nav></div>
 <p id=note></p><div class=wrap><table><thead><tr><th>Event</th><th>Deliverable</th><th>Round</th><th>Source</th><th>Outcome</th><th>AI spend</th><th>Review + fixes</th><th>Total</th><th>Details</th></tr></thead><tbody id=rows></tbody></table></div>
 <details><summary>Cost rules and import format</summary>
@@ -415,10 +465,10 @@ let p=store.projects[store.index],R
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:p.currency,maximumFractionDigits:2,minimumFractionDigits:2}).format(n/100)
 const calc=()=>report(p.rows,p.fee,p.margin,p.extra)
 function save(){
- R=calc();try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
+ R=calc();try{if((JSON.parse(localStorage.getItem("reworkmeter1")||"{}").billingVersion||0)!==(store.billingVersion||0)){$("msg").textContent="Billing changed in another tab. Reload before editing. Changes here are unsaved.";return}localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
 $('reset').onclick=()=>{if(p.demo&&confirm('Restore the sample data? Edits to this sample will be lost.')){Object.assign(p,{name:'Sundown / Launch film',fee:800,margin:40,currency:'USD',extra:150,rows:parse(sampleText)});render()}}
 function render(){
- resetScope();showModels()
+ resetScope();showModels();R=calc();resetBilling()
  $('reset').hidden=!p.demo
  save()
  $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')
@@ -432,8 +482,8 @@ function render(){
  $('note').textContent=p.rows.length?[...R.rounds].sort((a,b)=>a[0]-b[0]).map(([k,v])=>'Round '+k+' · '+money(v)).join('　 /　 '):'Log your first attempt or import a CSV.'
 }
 function scenario(){
- if(!$('extra').checkValidity()||!$('extra').value){$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
- $('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
+ if(!$('extra').checkValidity()||!$('extra').value){$('invoiceRevision').disabled=true;$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
+ $('invoiceRevision').disabled=false;$('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
  updateQuote()
  $('available').textContent=money(Math.abs(R.headroom))+(R.headroom>=0?' left to spend':' over target')
  $('margin').textContent='Profit without extra fee '+((R.price-R.projected)*100/R.price).toFixed(2)+'%'
@@ -554,7 +604,7 @@ function scopeCost(list){
 function decide(){
  const chosen=changes.filter(x=>x.included)
  const valid=changes.every(x=>x.amount!==null)&&scopeCost(changes)
- $('fit').disabled=!valid;$('proposal').disabled=!valid||!chosen.length
+ $('fit').disabled=!valid;$('invoiceScope').disabled=$('proposal').disabled=!valid||!chosen.length
  const box=$('decision')
  if(!valid){box.textContent='Fill in all costs to compare options. Total must be at most 10 million.';return}
  const result=scopeCost(chosen)
@@ -574,6 +624,12 @@ $('proposal').onclick=()=>{
  modal('Review before sharing','<small>Only your project title, feedback lines and prices are included. Remove any private details from the feedback.</small><textarea id=clientText></textarea><button type=button id=saveOptions>Download text</button>','Copy options',async()=>{await navigator.clipboard.writeText($('clientText').value);$('msg').textContent='Options copied.'})
  $('clientText').value=text
  $('saveOptions').onclick=()=>{const a=document.createElement('a');a.download='revision-options.txt';a.href=URL.createObjectURL(new Blob([$('clientText').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+
+$('invoiceScope').onclick=()=>{
+ const chosen=changes.filter(x=>x.included)
+ const result=scopeCost(chosen)
+ billFromQuote({description:p.name+' · Project including selected edits\n'+chosen.map(x=>x.line).join('\n'),total:result.price+result.quote})
 }
 
 const usd=c=>'$'+(c/100).toFixed(2)
@@ -603,6 +659,150 @@ function showModels(){
  $('usePlan').onclick=()=>{$('extra').value=(best.total/100).toFixed(2);$('slider').max=Math.max(+$('slider').max,Math.ceil(best.total/100));scenario();location.hash='pricing'}
 }
 setupModels()
+
+store.clients??=[]
+store.invoices??=[]
+const today=(days=0)=>{
+ const d=new Date();d.setDate(d.getDate()+days)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+const contact=()=>store.clients.find(c=>c.id===p.contactId)
+const fmt=(v,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c}).format(v/100)
+const stateOf=b=>b.paid===b.total?'Paid':b.due<today()?'Overdue':b.due===today()?'Due today':b.paid?'Partial':'Open'
+function persistCRM(){
+ const current=JSON.parse(localStorage.getItem('reworkmeter1')||'{}')
+ if((current.billingVersion||0)!==(store.billingVersion||0))throw Error('Another tab changed billing. Reload to continue.')
+ store.billingVersion=(store.billingVersion||0)+1
+ try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch(err){store.billingVersion--;throw err}
+}
+function onboard(link=false){
+ const existing=contact()
+ const brief=link?'':'<label>Paste intake details (optional)<textarea id=intake placeholder="Client: Mira Chen&#10;Email: mira@example.com&#10;Project: Launch film&#10;Budget: USD 800"></textarea></label><button type=button id=extract>Fill from intake</button>'
+ const input=(key,label,val='',opts='maxlength=100')=>field(key,label,val,opts)
+ modal(link?'Link this project':'Onboard client',brief+'<div class=pair>'+input('client','Client or company',link?existing?.name||'':'')+input('email','Email',link?existing?.email||'':'','type=email maxlength=160')+(link?'':input('job','Project name')+input('budget','Agreed fee','','type=number min=.01 max=1000000 step=.01')+input('code','Currency','USD','maxlength=3')+input('target','Target margin %',40,'type=number min=0 max=95 step=1'))+input('days','Payment terms · days',existing?.days??14,'type=number min=0 max=365 step=1')+'</div><small>Existing email addresses reuse their saved contact and payment terms. Details remain in this browser.</small>',link?'Link contact':'Create workspace',()=>{
+  const name=get('client'),email=get('email').toLowerCase()
+  if(!name)throw Error('Enter a client name.')
+  const known=store.clients.find(c=>c.email===email)
+  if(known&&known.name.toLowerCase()!==name.toLowerCase())throw Error('That email belongs to '+known.name+'. Check the contact name.')
+  const client=known||{id:crypto.randomUUID(),name,email,days:+get('days')}
+  const job=link?p:{name:get('job'),fee:number(get('budget')),currency:get('code').toUpperCase(),margin:number(get('target'),95,0),extra:0,rows:[]}
+  if(!job.name||!Intl.supportedValuesOf('currency').includes(job.currency)||new Intl.NumberFormat('en',{style:'currency',currency:job.currency}).resolvedOptions().maximumFractionDigits!==2)throw Error('Enter a project name and two-decimal currency.')
+  if(!known)store.clients.push(client)
+  const old=job.contactId,idx=store.index
+  job.contactId=client.id
+  if(!link)store.index=store.projects.push(job)-1
+  try{persistCRM()}catch(err){if(!known)store.clients.pop();if(!link)store.projects.pop();store.index=idx;job.contactId=old;throw err}
+  p=job
+  if(!link)location.hash='clients'
+ })
+ if(!link)$('extract').onclick=()=>{
+  const text=$('intake').value
+  const read=re=>text.match(re)?.[1]?.trim()||''
+  $('fclient').value=read(/^(?:name|client|company)\s*[:=-]\s*(.+)$/im)
+  $('femail').value=read(/([\w.+-]+@[\w.-]+\.[a-z]{2,})/i)
+  $('fjob').value=read(/^(?:project|job)\s*[:=-]\s*(.+)$/im)
+  const budget=text.match(/^(?:budget|fee)\s*[:=-]\s*([a-z]{3}|[$₹€£])?\s*([\d,.]+)\s*([a-z]{3})?$/im)
+  $('fbudget').value=budget?.[2].replaceAll(',','')||''
+  const code=(budget?.[1]||budget?.[3]||'').toUpperCase()
+  $('fcode').value=({'₹':'INR','€':'EUR','£':'GBP','$':'USD'})[code]||code
+  $('err').textContent='Review the extracted fields before saving.'
+ }
+}
+function openJob(index,view){
+ store.index=index;p=store.projects[index];render();location.hash=view
+}
+function draftMessage(title,body){
+ modal(title,'<small>Review this draft. Copying it does not send an email.</small><textarea id=letter></textarea>','Copy draft',()=>navigator.clipboard.writeText($('letter').value))
+ $('letter').value=body
+}
+function kickoff(index){
+ const job=store.projects[index],c=store.clients.find(x=>x.id===job.contactId)
+ draftMessage('Kickoff · '+c.email,'Hi '+c.name+',\n\nWe’re ready to start '+job.name+' at '+job.currency+' '+fmt(cents(job.fee),job.currency)+'. Could you share your brief, brand files, target delivery date and the person who will approve the final cut? Please also confirm the included revisions and '+c.days+'-day payment terms.\n\nThank you!')
+}
+function drawCRM(){
+ $('crmList').innerHTML=store.clients.map(c=>{
+  const invoices=store.invoices.filter(b=>b.contactId===c.id)
+  const unpaid=invoices.filter(b=>b.total>b.paid)
+  const stage=unpaid.some(b=>stateOf(b)==='Overdue')?'Overdue':unpaid.length?'Awaiting payment':invoices.length?'All invoices paid':'Onboarding'
+  const sums={}
+  unpaid.forEach(b=>sums[b.currency]=(sums[b.currency]||0)+b.total-b.paid)
+  return '<div class=clientCard><div class=row><h2>'+esc(c.name)+'</h2><span class=pill>'+stage+'</span></div><small>'+esc(c.email)+' · Net '+c.days+'</small><p>Outstanding · '+(Object.entries(sums).map(([key,value])=>key+' '+fmt(value,key)).join(' / ')||'None')+'</p>'+store.projects.map((job,i)=>job.contactId===c.id?'<div class=row><strong>'+esc(job.name)+'</strong><nav><button onclick="kickoff('+i+')">Kickoff draft</button><button onclick="openJob('+i+',&quot;workspace&quot;)">Open project</button><button onclick="openJob('+i+',&quot;billing&quot;)">Invoice →</button></nav></div>':'').join('')+'</div>'
+ }).join('')||'<div class=clientCard>Start with a client’s name, email and project fee. You can paste their intake details and check them before saving.</div>'
+}
+function billData(){
+ return {id:'INV-'+String(store.invoices.length+1).padStart(4,'0'),job:store.index,contactId:p.contactId,issued:$('issued').value,due:$('due').value,total:cents(+$('amount').value),currency:p.currency,from:$('sender').value.trim(),to:$('recipient').value.trim(),description:$('description').value.trim(),notes:$('payNote').value.trim(),paid:0}
+}
+function showBill(b,preview=false){
+ $('paperTitle').textContent=preview?'Live preview':b.id
+ $('printInvoice').hidden=preview
+ $('sheet').innerHTML='<div class=row><h2>INVOICE</h2>'+b.id+'</div><p>Issued '+b.issued+' · Due '+esc(b.due)+'</p><small>From</small><p>'+esc(b.from||'Your studio')+'</p><small>Bill to</small><p>'+esc(b.to||'Client')+'</p><hr><p>'+esc(b.description)+'</p><div class=row>Total · '+b.currency+'<strong>'+fmt(b.total,b.currency)+'</strong></div><div class=row>Paid <strong>'+fmt(b.paid,b.currency)+'</strong></div><hr><div class=row>Balance due <h2>'+fmt(b.total-b.paid,b.currency)+'</h2></div><p>'+esc(b.notes)+'</p>'
+}
+function fillBill(kind,custom){
+ $('basis').value=kind
+ $('description').value=custom?.description||p.name+({base:' · Production',extra:' · Additional revision',both:' · Production and revision',custom:''})[kind]
+ $('amount').value=custom?(custom.total/100).toFixed(2):kind==='custom'?'':((kind==='both'?R.price+R.quote:kind==='base'?R.price:R.quote)/100).toFixed(2)
+ $('approved').checked=false
+ showBill(billData(),true)
+}
+function billFromQuote(custom){
+ location.hash='billing'
+ fillBill(custom?'custom':'extra',custom)
+ $('billForm').scrollIntoView({block:'center'})
+}
+$('basis').onchange=()=>fillBill($('basis').value)
+$('billForm').oninput=e=>{
+ if(e.target!==$('approved'))$('approved').checked=false
+ showBill(billData(),true)
+}
+$('printInvoice').onclick=()=>window.print()
+$('linkClient').onclick=()=>onboard(true)
+function drawBills(){
+ $('billList').innerHTML=store.invoices.map((b,i)=>b.job!==store.index?'':'<div class="row billRow"><div><strong>'+b.id+' · '+esc(b.to)+'</strong><br><small>'+stateOf(b)+' · Due '+b.due+' · '+fmt(b.total-b.paid,b.currency)+' left</small></div><nav><button onclick="showBill(store.invoices['+i+']);document.getElementById(&quot;sheet&quot;).scrollIntoView({block:&quot;center&quot;})">View</button>'+(b.total===b.paid?'':'<button onclick="payment('+i+')">Record payment</button><button onclick="remind('+i+')">Reminder</button><button onclick="calendarDue('+i+')">Calendar ↓</button>')+'</nav></div>').reverse().join('')||'<p>No invoices for this project yet. Save one to track its balance and due date.</p>'
+}
+function resetBilling(){
+ drawCRM();drawBills()
+ $('billForm').reset();$('billError').textContent=''
+ $('sender').value=store.invoices.at(-1)?.from||''
+ $('recipient').value=contact()?.name||''
+ $('recipient').readOnly=!!contact()
+ $('issued').value=today();$('due').value=today(contact()?.days??14)
+ $('linkClient').hidden=!!contact()
+ fillBill('base')
+}
+$('billForm').onsubmit=e=>{
+ e.preventDefault()
+ const b=billData()
+ if(b.due<b.issued){$('billError').textContent='Due date must follow or match issue date.';return}if(!b.from||!b.to||!b.description||!b.total){$('billError').textContent='Enter names, a description and a positive amount.';return}
+ if(store.invoices.some(x=>x.job===b.job&&x.description===b.description&&x.total===b.total)&&!confirm('This project already has an invoice with this amount and description. Create another?'))return
+ store.invoices.push(b)
+ try{persistCRM()}catch(err){store.invoices.pop();$('billError').textContent=err.message;return}
+ resetBilling();showBill(b);$('sheet').scrollIntoView({block:'center'})
+}
+function payment(i){
+ const b=store.invoices[i]
+ modal('Record payment · '+b.id,field('paid','Amount received · '+b.currency,((b.total-b.paid)/100).toFixed(2),'type=number min=.01 step=.01 max='+((b.total-b.paid)/100))+'<small>Records a payment already received. No funds move.</small>','Record payment',()=>{
+  const amount=cents(number(get('paid'),1e9))
+  if(!amount||amount>b.total-b.paid)throw Error('Check the amount.')
+  b.paid+=amount
+  try{persistCRM()}catch(err){b.paid-=amount;throw err}
+ })
+}
+function remind(i){
+ const b=store.invoices[i]
+ draftMessage(stateOf(b)+' · '+b.id,'Hi '+b.to+',\n\nA quick reminder about '+b.id+'. The outstanding balance of '+b.currency+' '+fmt(b.total-b.paid,b.currency)+(b.due<today()?' was':' is')+' due on '+b.due+'. Please let me know if you need another copy.\n\nThank you,\n'+b.from)
+}
+function calendarDue(i){
+ const b=store.invoices[i],stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cutline//Billing//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@cutline','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+b.due.replaceAll('-',''),'SUMMARY:Check payment for '+b.id,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Check invoice balance','TRIGGER:-PT12H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=b.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+setInterval(()=>{drawBills();drawCRM()},60000)
+$('issued').oninput=()=>{
+ if(!$('issued').value)return
+ const d=new Date($('issued').value+'T00:00:00Z')
+ d.setUTCDate(d.getUTCDate()+(contact()?.days??14))
+ $('due').value=d.toISOString().slice(0,10)
+}
 
 render()
 /* Paint the sample film's landscape locally, including reflections and grain. */
@@ -672,7 +872,9 @@ $('tryCost').oninput=tryPrice
 tryPrice()
 function route(){
  const active=location.hash||'#home'
- const dash=['#workspace','#pricing','#history','#scope','#models'].includes(active)
+ const dash=['#workspace','#pricing','#history','#scope','#models','#clients','#billing'].includes(active)
+ $('clientsView').hidden=active!=='#clients'
+ $('billingView').hidden=active!=='#billing'
  $('modelsView').hidden=active!=='#models'
  $('scopeView').hidden=active!=='#scope'
  $('overviewView').hidden=active!=='#workspace'

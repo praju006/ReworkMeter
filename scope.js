@@ -47,7 +47,7 @@ function scopeCost(list){
 function decide(){
  const chosen=changes.filter(x=>x.included)
  const valid=changes.every(x=>x.amount!==null)&&scopeCost(changes)
- $('fit').disabled=!valid;$('proposal').disabled=!valid||!chosen.length
+ $('fit').disabled=!valid;$('invoiceScope').disabled=$('proposal').disabled=!valid||!chosen.length
  const box=$('decision')
  if(!valid){box.textContent='Fill in all costs to compare options. Total must be at most 10 million.';return}
  const result=scopeCost(chosen)
@@ -67,4 +67,10 @@ $('proposal').onclick=()=>{
  modal('Review before sharing','<small>Only your project title, feedback lines and prices are included. Remove any private details from the feedback.</small><textarea id=clientText></textarea><button type=button id=saveOptions>Download text</button>','Copy options',async()=>{await navigator.clipboard.writeText($('clientText').value);$('msg').textContent='Options copied.'})
  $('clientText').value=text
  $('saveOptions').onclick=()=>{const a=document.createElement('a');a.download='revision-options.txt';a.href=URL.createObjectURL(new Blob([$('clientText').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+
+$('invoiceScope').onclick=()=>{
+ const chosen=changes.filter(x=>x.included)
+ const result=scopeCost(chosen)
+ billFromQuote({description:p.name+' · Project including selected edits\n'+chosen.map(x=>x.line).join('\n'),total:result.price+result.quote})
 }

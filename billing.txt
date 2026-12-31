@@ -1,0 +1,22 @@
+<div id=clientsView hidden>
+<article><div class=row><h2>Clients</h2><button class=dark onclick="onboard()">＋ Onboard client</button></div>
+<p>Turn an intake form into a contact, a project and a kickoff email. Billing activity updates each client's status here.</p>
+<div id=crmList></div></article>
+</div>
+<div id=billingView hidden>
+<article><div class=row><h2>Invoices</h2><button onclick="onboard(true)" id=linkClient>Link client</button></div>
+<div id=billList></div></article>
+<div class=analytics>
+<article><h2>Create an invoice</h2>
+<form id=billForm>
+<label>From · studio name<input id=sender required maxlength=100></label>
+<label>Client or company<input id=recipient required maxlength=100></label>
+<label>Issue date<input id=issued type=date required></label><label>Bill for<select id=basis><option value=base>Original project fee</option><option value=extra>Approved revision only</option><option value=both>Project + approved revision</option><option value=custom>Custom amount</option></select></label>
+<label>Description<textarea required maxlength=2000 id=description></textarea></label>
+<div class=pair><label id=amountLabel>Amount<input id=amount type=number min=.01 max=1000000000 step=.01 required></label><label>Due date<input type=date id=due required></label></div>
+<label>Payment instructions or notes<textarea maxlength=500 id=payNote placeholder="How should the client pay?"></textarea></label>
+<label class=confirmLine><input type=checkbox required id=approved> I confirmed this scope and amount with the client.</label>
+<small>Check the amount and any tax requirements. Saved invoices stay on this device. Nothing is sent automatically.</small>
+<p id=billError role=status></p><button class=dark>Save invoice</button></form></article>
+<article><div class=row><h2 id=paperTitle>Live preview</h2><button id=printInvoice hidden>Print / Save PDF</button></div><div id=sheet></div></article>
+</div></div>

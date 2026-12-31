@@ -25,10 +25,10 @@
 </div></div>
 <div id=example><div><div class=kicker>How it works</div><h2>Why charge <em>$100?</em></h2><p>Imagine you agreed to make a video for $800. You want to keep 40% as profit, so you can spend up to $480. You've spent $390. That leaves $90 for changes.</p><p>The client wants an edit that costs you $150. After the edit, you'll have spent $540. To keep 40% of the final price, divide $540 by 0.60. That's $900, or $100 above the original fee.</p><a href="#workspace" class=launch>Open dashboard ↗</a></div>
 <div class=receipt><h3>Sundown / Launch film</h3><div>AI credits <strong>$140</strong></div><div>Review and corrections <strong>$240</strong></div><div>Other costs <strong>$10</strong></div><div>New edit <strong>$150</strong></div><div>New total cost <strong>$540</strong></div><div>Updated client price <strong>$900</strong></div></div></div>
-<div id=faq><h2>Common questions</h2>
+<div id=business><div class=kicker>From brief to payment</div><h2>One place for <em>client work.</em></h2><p>Paste a client intake form, confirm the details and get a project with a kickoff draft. Turn approved work into a printable invoice, record payments and prepare reminders for the balance.</p><a href="#clients" class=launch>Open clients →</a></div><div id=faq><h2>Common questions</h2>
 <details><summary>Can I use my own projects?</summary>Yes. Open the dashboard and select + Project. Enter your agreed fee, currency and desired profit percentage. Log the first take or import a CSV using the template.</details>
 <details><summary>Do I need to connect my AI tools?</summary>No. Enter the credits and price per thousand, or put a direct charge in Other. Nothing is pulled from your accounts.</details>
-<details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The export covers attempts only, so keep a separate record of your contract terms.</details>
+<details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The CSV export covers attempts only. Save invoice PDFs separately, so keep a separate record of your contract terms.</details>
 </div><footer class=row>Cutline · XLR8 <a href="#home">Back to top ↑</a></footer></div>
 </div>
 <div id=studio hidden>
