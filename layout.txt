@@ -1,0 +1,82 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ReworkMeter · Production desk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f3;color:#212725;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1230px;padding:18px 4%;margin:auto}.row,header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:1px solid #dddfd9}b{font-size:22px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}i{display:inline-block;width:32px;height:30px;background:repeating-linear-gradient(115deg,#14765b 0 6px,transparent 6px 9px);border-radius:8px}button,select,input,textarea{border:1px solid #dbded9;border-radius:9px;background:white;font:inherit;font-size:14px;padding:10px 13px;color:inherit;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#20755a;transform:translateY(-1px)}.dark{background:#1b4539;color:white;border-color:transparent}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.6px;margin:5px 0 0;line-height:1.25}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 12px}small,label,footer{font-size:13px;color:#67726e}section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:21px 0}article,dialog{background:white;border:1px solid #e2e5df;border-radius:20px;padding:23px;min-width:0;overflow-wrap:anywhere}dialog{width:min(550px,94vw)}dialog::backdrop{background:#12281b66;backdrop-filter:blur(4px)}.hero{background:#113c33;color:white;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;right:-20%;top:-95%;width:82%;height:145%;background:repeating-radial-gradient(ellipse at center,transparent 0 8px,#9afec23b 9px 10px);transform:rotate(38deg)}.hero>*{position:relative}.hero small{color:#c1dad2}.money{font-size:clamp(34px,4vw,51px);letter-spacing:-2px;font-weight:600}.bar{display:flex;gap:3px;height:17px;overflow:hidden;border-radius:6px;margin:24px 0 17px}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.legend span{display:block;font-weight:600;font-size:19px}.legend small:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}.foot{border-top:1px solid #ffffff36;padding-top:15px;margin-top:20px}input[type=range]{width:100%;accent-color:#157958;padding:0;margin:16px 0}#extra{width:110px;font-size:18px;font-weight:600}.tag{font-size:12px;background:#e0f5eb;padding:4px 9px;border-radius:20px;color:#13674b}.warn{color:#994119;background:#fff0dd}#verdict{padding:12px 15px;border-radius:12px;font-size:15px;margin:14px 0}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid #eef0ec}th{font-size:12px;color:#67726e}td:last-child button{font-size:12px;padding:5px 10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}label>*{display:block;width:100%;margin-top:5px;color:#1f2826}footer{padding:18px 0}#msg,#err{color:#994119}textarea{width:100%;height:180px}summary{margin:14px 0}details{font-size:14px;color:#55605b} @media(max-width:800px){section{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}article{padding:17px}nav{gap:5px}button{font-size:13px}header{padding:14px}main{padding:12px}label{min-width:0}}
+</style>
+<header><b><i></i>ReworkMeter</b><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
+<main><div class=row><div><small id=type></small><h1 id=nameplate></h1><small id=terms></small></div><button onclick="project(false)">Edit contract</button></div><div id=msg role=status></div>
+<section><article class=hero id=summary></article>
+<article><div class=row><h2>Can we absorb another revision?</h2></div>
+<div class=row><label for=extra id=currency>Estimated cost</label><input id=extra type=number min=0 max=10000000 step=.01></div>
+<input type=range id=slider aria-label="Revision cost" min=0 step=1>
+<div class=row><small id=available></small><small id=margin></small></div>
+<div id=verdict></div><div class=row><button onclick="repeat()">Use last round</button><button class=dark id=quote onclick="quote()">Draft quote</button></div>
+</article></section>
+<article><div class=row><h2>Production ledger</h2><nav><button onclick="template()">CSV template</button><button onclick="document.getElementById('file').click()">Import CSV</button><input type=file hidden accept=".csv" id=file><button onclick="download()">Export</button><button class=dark onclick="entry()">＋ Log work</button></nav></div>
+<p id=note></p><div class=wrap><table><thead><tr><th>Event</th><th>Deliverable</th><th>Round</th><th>Source</th><th>Outcome</th><th>AI spend</th><th>Review + fixes</th><th>Total</th><th>Details</th></tr></thead><tbody id=rows></tbody></table></div>
+<details><summary>Cost rules and import format</summary>
+One row per attempt. Use the template headers and unique event IDs. Import appends all rows or none. Use the project currency throughout. Direct usage charges can go in Other with zero credits. Allocate any plan costs only once. Time is in minutes, with one hourly cost per event. For mixed roles, add separate rows.
+<p>For each title, the last event in the highest round sets acceptance. Log a new Review event to reopen an accepted shot. Cost per accepted deliverable divides all logged costs, including pending work, by accepted titles. Rejected costs are already included. The scenario is hypothetical and never changes the ledger.</p>
+Minimum extra fee restores the target margin across the entire project including earlier overruns. It is an internal calculation. Verify scope with your client before quoting.</details></article>
+<footer>Local workspace · Saved in this browser only. Export your records before clearing site data. Sample figures are illustrative.</footer></main>
+<dialog id=box><form id=form></form></dialog>
+<script>
+/*ENGINE*/
+const sampleText=/*DATA*/
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let store=JSON.parse(localStorage.getItem('reworkmeter1')||'null')||{index:0,projects:[{name:'Sundown / Launch film',fee:800,margin:40,currency:'USD',extra:150,rows:parse(sampleText),demo:true}]}
+let p=store.projects[store.index],R
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:p.currency,maximumFractionDigits:2,minimumFractionDigits:2}).format(n/100)
+const calc=()=>report(p.rows,p.fee,p.margin,p.extra)
+function save(){
+ R=calc();try{localStorage.setItem('reworkmeter1',JSON.stringify(store))}catch{$('msg').textContent='Storage full. Export your records now.'}}
+function render(){
+ save()
+ $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')
+ $('nameplate').textContent=p.name;$('type').textContent=p.demo?'SAMPLE PROJECT':'FIXED FEE PROJECT'
+ $('terms').textContent=p.currency+' '+money(R.price)+' fixed fee  /  '+p.margin+'% target margin  /  '+money(R.budget)+' cost ceiling'
+ $('summary').innerHTML='<small>Production cost to date</small><div class=money>'+money(R.parts.total)+'</div><small>'+R.accepted+' of '+R.count+' deliverables accepted　·　'+(R.unit===null?'No accepted work yet':money(R.unit)+' per accepted deliverable')+'</small>'
+ let parts=[['ai','AI credits','#bcf88e'],['review','Review','#7edbc1'],['correction','Corrections','#ffb675'],['other','Other','#d4c3ff']]
+ $('summary').innerHTML+='<div class=bar>'+parts.map(([k,t,c])=>'<div style="background:'+c+';width:'+R.parts[k]*100/(R.parts.total||1)+'%"></div>').join('')+'</div><div class=legend>'+parts.map(([k,t,c])=>'<div><small style="--c:'+c+'">'+t+'</small><span>'+money(R.parts[k])+'</span></div>').join('')+'</div><div class="row foot"><small>Current margin　'+((1-R.parts.total/R.price)*100).toFixed(1)+'%</small><small>'+money(R.rejected)+' on rejected attempts</small></div>'
+ $('currency').textContent='Estimated revision cost · '+p.currency
+ $('slider').max=Math.max(100,Math.ceil(p.fee/2),Math.ceil(p.extra));$('extra').value=p.extra;scenario()
+ $('rows').innerHTML=p.rows.map((r,i)=>'<tr>'+[r.id,r.deliverable,r.round,r.source].map(x=>'<td>'+esc(x)+'</td>').join('')+'<td><span class="tag '+(r.outcome==='Rejected'?'warn':'')+'">'+r.outcome+'</span></td><td>'+money(costs(r).ai)+'</td><td>'+r.review+' + '+r.correction+' min</td><td>'+money(costs(r).total)+'</td><td><button onclick="entry('+i+')">Edit</button></td></tr>').join('')
+ $('note').textContent=p.rows.length?[...R.rounds].sort((a,b)=>a[0]-b[0]).map(([k,v])=>'Round '+k+' · '+money(v)).join('　 /　 '):'Log your first attempt or import a CSV.'
+}
+function scenario(){
+ if(!$('extra').checkValidity()||!$('extra').value){$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
+ $('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
+ $('available').textContent=money(Math.abs(R.headroom))+(R.headroom>=0?' available':' over target')
+ $('margin').textContent='Projected margin '+((1-R.projected/R.price)*100).toFixed(1)+'%'
+ $('verdict').className=R.quote?'tag warn':'tag'
+ $('verdict').textContent=R.quote?'Add '+money(R.quote)+' to keep a '+p.margin+'% margin.':'Within target. '+money(R.budget-R.projected)+' left after this round.'
+}
+$('extra').oninput=scenario;$('slider').oninput=()=>{$('extra').value=$('slider').value;scenario()}
+function repeat(){$('extra').value=(R.rounds.get(Math.max(...R.rounds.keys()))||0)/100;scenario()}
+$('projects').onchange=()=>{store.index=+$('projects').value;p=store.projects[store.index];render()}
+function modal(title,html,button,fn){
+ $('form').innerHTML='<h2>'+title+'</h2>'+html+'<p id=err role=alert></p><div class=row><button type=button id=cancel>Cancel</button><button class=dark>'+button+'</button></div>'
+ $('cancel').onclick=()=>$('box').close();$('form').onsubmit=async ev=>{ev.preventDefault();try{await fn();$('box').close();render()}catch(err){$('err').textContent=err.message}};$('box').showModal()
+}
+const field=(k,t,v,opts='type=number min=0 max=1000000 step=.01')=>'<label>'+t+'<input id="f'+k+'" required '+opts+' value="'+esc(v)+'"></label>'
+const get=k=>$('f'+k).value.trim()
+function project(fresh){
+ modal(fresh?'New project':'Contract terms','<div class=pair>'+field('name','Project name',fresh?'':p.name,'maxlength=65')+field('fee','Fixed fee',fresh?'':p.fee)+field('pct','Target margin %',p.margin,'type=number min=0 max=95 step=1')+field('currency','Currency code',p.currency,p.rows.length&&!fresh?'readonly':'maxlength=3')+'</div>','Save project',()=>{
+ let name=get('name'),fee=number(get('fee')),margin=number(get('pct')),currency=get('currency').toUpperCase()
+ if(!name||!fee||!Intl.supportedValuesOf('currency').includes(currency)||new Intl.NumberFormat('en',{style:'currency',currency}).resolvedOptions().maximumFractionDigits!==2)throw Error('Use a project name, positive fee and a two-decimal currency such as USD or INR.')
+ if(fresh){p={rows:[],extra:0};store.index=store.projects.push(p)-1}
+ Object.assign(p,{name,fee,margin,currency})
+ })}
+function entry(i){
+ const old=p.rows[i],r=old||{id:'E'+Date.now(),deliverable:'',round:1,source:'',outcome:'Review',credits:0,per1000:0,review:0,correction:0,rate:60,other:0}
+ modal(old?'Edit event':'Log work','<div class=pair>'+fields.map((k,j)=>k==='outcome'?'<label>Outcome<select id=foutcome>'+outcomes.map(x=>'<option '+(r.outcome===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':field(k,['Event ID','Deliverable title','Round','Source / model','','Credits','Cost per 1,000 credits','Review minutes','Correction minutes','Hourly cost','Other costs'][j],r[k],['id','deliverable','source'].includes(k)?'maxlength=90':undefined)).join('')+'</div>'+(old?'<button type=button id=remove>Remove event</button>':''),'Save event',()=>{
+ const row=validate(Object.fromEntries(fields.map(k=>[k,get(k)]))),next=p.rows.slice();next[i??next.length]=row;report(next,p.fee,p.margin,p.extra);p.rows=next})
+ if(old)$('remove').onclick=()=>{if(confirm('Remove this cost event?')){p.rows.splice(i,1);$('box').close();render()}}
+}
+function quote(){modal('Client draft','<small>Internal rates, costs and margins stay private. Edit the scope before sharing.</small><textarea id=draft></textarea>','Copy draft',async()=>{await navigator.clipboard.writeText($('draft').value);$('msg').textContent='Draft copied.'})
+$('draft').value=p.name+' — additional revision\n\nScope: [describe the requested change]\nAdditional fee: '+p.currency+' '+money(R.quote)+'\nRevised project fee: '+money(R.price+R.quote)+'\n\nPlease confirm the scope and revised fee before work begins.'}
+$('file').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{if(f.size>1000000)throw Error('File exceeds 1 MB');const a=parse(await f.text()),next=p.rows.concat(a);report(next,p.fee,p.margin,p.extra);if(confirm('Append '+a.length+' events in '+p.currency+'?')){p.rows=next;render();$('msg').textContent='Imported '+a.length+' events.'}}catch(err){$('msg').textContent=err.message}}
+function exportFile(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function template(){exportFile(sampleText,'sample.csv')}
+function download(){exportFile(csv(p.rows),'production.csv')}
+render()
+</script></html>

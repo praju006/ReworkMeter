@@ -1,0 +1,7 @@
+id,deliverable,round,source,outcome,credits,per1000,review,correction,rate,other
+T01,Opening shot,1,Studio A,Rejected,500,40,10,15,60,0
+T02,Opening shot,1,Studio A,Accepted,250,40,15,30,60,0
+T03,Product reveal,1,Studio B,Rejected,800,50,15,20,60,0
+T04,Product reveal,2,Studio B,Accepted,600,50,15,35,60,0
+T05,End card,1,Studio A,Review,500,40,10,25,60,0
+T06,End card,2,Studio A,Accepted,500,40,20,30,60,10
