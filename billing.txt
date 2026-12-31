@@ -4,8 +4,8 @@
 <div id=crmList></div></article>
 </div>
 <div id=billingView hidden>
-<article><div class=row><h2>Invoices</h2><button onclick="onboard(true)" id=linkClient>Link client</button></div>
-<div id=billList></div></article>
+<article><div class=row><h2>Invoices</h2><button onclick="document.getElementById('importBill').click()">Import invoice</button><input type=file id=importBill hidden accept=".json"><button onclick="onboard(true)" id=linkClient>Link client</button></div>
+<div id=connectionBox hidden><button id=checkMail>Check Gmail connection</button> <small id=mailState></small></div><p><small>Add a Stripe link to a saved invoice before emailing it. Verify payment in Stripe before recording it here.</small></p><div id=billList></div></article>
 <div class=analytics>
 <article><h2>Create an invoice</h2>
 <form id=billForm>

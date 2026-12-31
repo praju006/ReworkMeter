@@ -5,5 +5,5 @@ fs.writeFileSync('index.html',read('layout.txt').replace('<!--BILLING-->',()=>re
  .replace('/*ENGINE*/',()=>read('engine.js'))
  .replace('/*DATA*/',()=>JSON.stringify(read('sample.csv')))
  .replace('<!--HOME-->',()=>'<style>'+styles+'</style>'+read('home.txt'))
- .replace('/*STUDIO*/',()=>['studio.js','scope.js','models.js','billing.js'].map(read).join('\n'))
+ .replace('/*STUDIO*/',()=>['studio.js','scope.js','models.js','billing.js','delivery.js'].map(read).join('\n'))
  .replace('/*SCENE*/',()=>read('scene.js')))

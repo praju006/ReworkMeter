@@ -68,12 +68,12 @@ function drawCRM(){
  }).join('')||'<div class=clientCard>Start with a client’s name, email and project fee. You can paste their intake details and check them before saving.</div>'
 }
 function billData(){
- return {id:'INV-'+String(store.invoices.length+1).padStart(4,'0'),job:store.index,contactId:p.contactId,issued:$('issued').value,due:$('due').value,total:cents(+$('amount').value),currency:p.currency,from:$('sender').value.trim(),to:$('recipient').value.trim(),description:$('description').value.trim(),notes:$('payNote').value.trim(),paid:0}
+ return {id:'INV-'+String(store.invoices.reduce((max,b)=>Math.max(max,+b.id.slice(4)),0)+1).padStart(4,'0'),job:store.index,contactId:p.contactId,issued:$('issued').value,due:$('due').value,total:cents(+$('amount').value),currency:p.currency,from:$('sender').value.trim(),to:$('recipient').value.trim(),description:$('description').value.trim(),notes:$('payNote').value.trim(),paid:0}
 }
 function showBill(b,preview=false){
  $('paperTitle').textContent=preview?'Live preview':b.id
  $('printInvoice').hidden=preview
- $('sheet').innerHTML='<div class=row><h2>INVOICE</h2>'+b.id+'</div><p>Issued '+b.issued+' · Due '+esc(b.due)+'</p><small>From</small><p>'+esc(b.from||'Your studio')+'</p><small>Bill to</small><p>'+esc(b.to||'Client')+'</p><hr><p>'+esc(b.description)+'</p><div class=row>Total · '+b.currency+'<strong>'+fmt(b.total,b.currency)+'</strong></div><div class=row>Paid <strong>'+fmt(b.paid,b.currency)+'</strong></div><hr><div class=row>Balance due <h2>'+fmt(b.total-b.paid,b.currency)+'</h2></div><p>'+esc(b.notes)+'</p>'
+ $('sheet').innerHTML='<div class=row><h2>INVOICE</h2>'+b.id+'</div><p>Issued '+b.issued+' · Due '+esc(b.due)+'</p><small>From</small><p>'+esc(b.from||'Your studio')+'</p><small>Bill to</small><p>'+esc(b.to||'Client')+'</p><hr><p>'+esc(b.description)+'</p><div class=row>Total · '+b.currency+'<strong>'+fmt(b.total,b.currency)+'</strong></div><div class=row>Paid <strong>'+fmt(b.paid,b.currency)+'</strong></div><hr><div class=row>Balance due <h2>'+fmt(b.total-b.paid,b.currency)+'</h2></div><p>'+esc(b.notes)+'</p>'+(b.link&&b.paid<b.total?'<a target=_blank rel=noopener href="'+esc(hostedURL(b.link,b.id))+'">Pay with Stripe</a>':'')
 }
 function fillBill(kind,custom){
  $('basis').value=kind
@@ -95,7 +95,7 @@ $('billForm').oninput=e=>{
 $('printInvoice').onclick=()=>window.print()
 $('linkClient').onclick=()=>onboard(true)
 function drawBills(){
- $('billList').innerHTML=store.invoices.map((b,i)=>b.job!==store.index?'':'<div class="row billRow"><div><strong>'+b.id+' · '+esc(b.to)+'</strong><br><small>'+stateOf(b)+' · Due '+b.due+' · '+fmt(b.total-b.paid,b.currency)+' left</small></div><nav><button onclick="showBill(store.invoices['+i+']);document.getElementById(&quot;sheet&quot;).scrollIntoView({block:&quot;center&quot;})">View</button>'+(b.total===b.paid?'':'<button onclick="payment('+i+')">Record payment</button><button onclick="remind('+i+')">Reminder</button><button onclick="calendarDue('+i+')">Calendar ↓</button>')+'</nav></div>').reverse().join('')||'<p>No invoices for this project yet. Save one to track its balance and due date.</p>'
+ $('billList').innerHTML=store.invoices.map((b,i)=>b.job!==store.index?'':'<div class="row billRow"><div><strong>'+b.id+' · '+esc(b.to)+'</strong><br><small>'+stateOf(b)+' · Due '+b.due+' · '+fmt(b.total-b.paid,b.currency)+' left</small></div><nav><button onclick="showBill(store.invoices['+i+']);document.getElementById(&quot;sheet&quot;).scrollIntoView({block:&quot;center&quot;})">View</button><button onclick="moveInvoice('+i+')">Export invoice</button>'+(b.total===b.paid?'':'<button onclick="stripeLink('+i+')">'+(b.link?'Edit Stripe link':'Add Stripe link')+'</button><button onclick="emailBill('+i+')">Email invoice</button><button onclick="payment('+i+')">Record payment</button><button onclick="emailBill('+i+',true)">Reminder</button><button onclick="calendarDue('+i+')">Calendar ↓</button>')+'</nav></div>').reverse().join('')||'<p>No invoices for this project yet. Save one to track its balance and due date.</p>'
 }
 function resetBilling(){
  drawCRM();drawBills()
@@ -121,8 +121,8 @@ function payment(i){
  modal('Record payment · '+b.id,field('paid','Amount received · '+b.currency,((b.total-b.paid)/100).toFixed(2),'type=number min=.01 step=.01 max='+((b.total-b.paid)/100))+'<small>Records a payment already received. No funds move.</small>','Record payment',()=>{
   const amount=cents(number(get('paid'),1e9))
   if(!amount||amount>b.total-b.paid)throw Error('Check the amount.')
-  b.paid+=amount
-  try{persistCRM()}catch(err){b.paid-=amount;throw err}
+  const oldLink=b.link; b.link="";b.paid+=amount
+  try{persistCRM()}catch(err){b.paid-=amount;b.link=oldLink;throw err}
  })
 }
 function remind(i){

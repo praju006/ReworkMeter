@@ -289,8 +289,8 @@ body>*:not(#studio),#studio>*:not(main),#studio main>*:not(#billingView),#billin
 <div id=crmList></div></article>
 </div>
 <div id=billingView hidden>
-<article><div class=row><h2>Invoices</h2><button onclick="onboard(true)" id=linkClient>Link client</button></div>
-<div id=billList></div></article>
+<article><div class=row><h2>Invoices</h2><button onclick="document.getElementById('importBill').click()">Import invoice</button><input type=file id=importBill hidden accept=".json"><button onclick="onboard(true)" id=linkClient>Link client</button></div>
+<div id=connectionBox hidden><button id=checkMail>Check Gmail connection</button> <small id=mailState></small></div><p><small>Add a Stripe link to a saved invoice before emailing it. Verify payment in Stripe before recording it here.</small></p><div id=billList></div></article>
 <div class=analytics>
 <article><h2>Create an invoice</h2>
 <form id=billForm>
@@ -730,12 +730,12 @@ function drawCRM(){
  }).join('')||'<div class=clientCard>Start with a client’s name, email and project fee. You can paste their intake details and check them before saving.</div>'
 }
 function billData(){
- return {id:'INV-'+String(store.invoices.length+1).padStart(4,'0'),job:store.index,contactId:p.contactId,issued:$('issued').value,due:$('due').value,total:cents(+$('amount').value),currency:p.currency,from:$('sender').value.trim(),to:$('recipient').value.trim(),description:$('description').value.trim(),notes:$('payNote').value.trim(),paid:0}
+ return {id:'INV-'+String(store.invoices.reduce((max,b)=>Math.max(max,+b.id.slice(4)),0)+1).padStart(4,'0'),job:store.index,contactId:p.contactId,issued:$('issued').value,due:$('due').value,total:cents(+$('amount').value),currency:p.currency,from:$('sender').value.trim(),to:$('recipient').value.trim(),description:$('description').value.trim(),notes:$('payNote').value.trim(),paid:0}
 }
 function showBill(b,preview=false){
  $('paperTitle').textContent=preview?'Live preview':b.id
  $('printInvoice').hidden=preview
- $('sheet').innerHTML='<div class=row><h2>INVOICE</h2>'+b.id+'</div><p>Issued '+b.issued+' · Due '+esc(b.due)+'</p><small>From</small><p>'+esc(b.from||'Your studio')+'</p><small>Bill to</small><p>'+esc(b.to||'Client')+'</p><hr><p>'+esc(b.description)+'</p><div class=row>Total · '+b.currency+'<strong>'+fmt(b.total,b.currency)+'</strong></div><div class=row>Paid <strong>'+fmt(b.paid,b.currency)+'</strong></div><hr><div class=row>Balance due <h2>'+fmt(b.total-b.paid,b.currency)+'</h2></div><p>'+esc(b.notes)+'</p>'
+ $('sheet').innerHTML='<div class=row><h2>INVOICE</h2>'+b.id+'</div><p>Issued '+b.issued+' · Due '+esc(b.due)+'</p><small>From</small><p>'+esc(b.from||'Your studio')+'</p><small>Bill to</small><p>'+esc(b.to||'Client')+'</p><hr><p>'+esc(b.description)+'</p><div class=row>Total · '+b.currency+'<strong>'+fmt(b.total,b.currency)+'</strong></div><div class=row>Paid <strong>'+fmt(b.paid,b.currency)+'</strong></div><hr><div class=row>Balance due <h2>'+fmt(b.total-b.paid,b.currency)+'</h2></div><p>'+esc(b.notes)+'</p>'+(b.link&&b.paid<b.total?'<a target=_blank rel=noopener href="'+esc(hostedURL(b.link,b.id))+'">Pay with Stripe</a>':'')
 }
 function fillBill(kind,custom){
  $('basis').value=kind
@@ -757,7 +757,7 @@ $('billForm').oninput=e=>{
 $('printInvoice').onclick=()=>window.print()
 $('linkClient').onclick=()=>onboard(true)
 function drawBills(){
- $('billList').innerHTML=store.invoices.map((b,i)=>b.job!==store.index?'':'<div class="row billRow"><div><strong>'+b.id+' · '+esc(b.to)+'</strong><br><small>'+stateOf(b)+' · Due '+b.due+' · '+fmt(b.total-b.paid,b.currency)+' left</small></div><nav><button onclick="showBill(store.invoices['+i+']);document.getElementById(&quot;sheet&quot;).scrollIntoView({block:&quot;center&quot;})">View</button>'+(b.total===b.paid?'':'<button onclick="payment('+i+')">Record payment</button><button onclick="remind('+i+')">Reminder</button><button onclick="calendarDue('+i+')">Calendar ↓</button>')+'</nav></div>').reverse().join('')||'<p>No invoices for this project yet. Save one to track its balance and due date.</p>'
+ $('billList').innerHTML=store.invoices.map((b,i)=>b.job!==store.index?'':'<div class="row billRow"><div><strong>'+b.id+' · '+esc(b.to)+'</strong><br><small>'+stateOf(b)+' · Due '+b.due+' · '+fmt(b.total-b.paid,b.currency)+' left</small></div><nav><button onclick="showBill(store.invoices['+i+']);document.getElementById(&quot;sheet&quot;).scrollIntoView({block:&quot;center&quot;})">View</button><button onclick="moveInvoice('+i+')">Export invoice</button>'+(b.total===b.paid?'':'<button onclick="stripeLink('+i+')">'+(b.link?'Edit Stripe link':'Add Stripe link')+'</button><button onclick="emailBill('+i+')">Email invoice</button><button onclick="payment('+i+')">Record payment</button><button onclick="emailBill('+i+',true)">Reminder</button><button onclick="calendarDue('+i+')">Calendar ↓</button>')+'</nav></div>').reverse().join('')||'<p>No invoices for this project yet. Save one to track its balance and due date.</p>'
 }
 function resetBilling(){
  drawCRM();drawBills()
@@ -783,8 +783,8 @@ function payment(i){
  modal('Record payment · '+b.id,field('paid','Amount received · '+b.currency,((b.total-b.paid)/100).toFixed(2),'type=number min=.01 step=.01 max='+((b.total-b.paid)/100))+'<small>Records a payment already received. No funds move.</small>','Record payment',()=>{
   const amount=cents(number(get('paid'),1e9))
   if(!amount||amount>b.total-b.paid)throw Error('Check the amount.')
-  b.paid+=amount
-  try{persistCRM()}catch(err){b.paid-=amount;throw err}
+  const oldLink=b.link; b.link="";b.paid+=amount
+  try{persistCRM()}catch(err){b.paid-=amount;b.link=oldLink;throw err}
  })
 }
 function remind(i){
@@ -802,6 +802,104 @@ $('issued').oninput=()=>{
  const d=new Date($('issued').value+'T00:00:00Z')
  d.setUTCDate(d.getUTCDate()+(contact()?.days??14))
  $('due').value=d.toISOString().slice(0,10)
+}
+
+const gmailConnector='connector_2128aebfecb84f64a069897515042a44'
+const privateStudio=/*PRIVATE*/false
+function hostedURL(raw,id){
+ if(!raw.trim())return ''
+ let url
+ try{url=new URL(raw)}catch{throw Error('Paste a full Stripe payment link.')}
+ if(url.origin!=='https://buy.stripe.com'||url.username||url.password||!/^\/[A-Za-z0-9_-]+$/.test(url.pathname))throw Error('Use a https://buy.stripe.com/ payment link.')
+ url.search='';url.hash='';url.searchParams.set('client_reference_id',id)
+ return url.href
+}
+function stripeLink(i){
+ const b=store.invoices[i]
+ modal('Stripe payment link','<p>Use a <a href="https://dashboard.stripe.com/payment-links" target=_blank rel=noopener>Stripe Payment Link</a> for exactly '+b.currency+' '+fmt(b.total-b.paid,b.currency)+'. Confirm the merchant, currency and amount on Stripe. Cutline cannot check or disable the link.</p><label>Hosted checkout URL<input id=hosted type=url maxlength=500 placeholder="https://buy.stripe.com/…" value="'+esc(b.link||'')+'"></label><small>Leave blank to unlink. Deactivate old payment links in Stripe after payment. Never paste API keys.</small>','Save link',()=>{
+  const old=b.link
+  b.link=hostedURL($('hosted').value,b.id)
+  try{persistCRM()}catch(e){b.link=old;throw e}
+ })
+}
+function invoiceText(b,reminder){
+ const link=b.link&&b.paid<b.total?hostedURL(b.link,b.id):''
+ return 'Hi '+b.to+',\n\n'+(reminder?'A reminder for ':'Here is ')+b.id+' from '+b.from+'.\n\n'+b.description+'\n\nInvoice total: '+b.currency+' '+fmt(b.total,b.currency)+'\nPaid: '+fmt(b.paid,b.currency)+'\nBalance due: '+b.currency+' '+fmt(b.total-b.paid,b.currency)+(b.due<today()?' was due ':' due ')+b.due+'\n'+(link?'\nPay with Stripe: '+link+'\n':'')+'\n'+b.notes+'\n\nThank you,\n'+b.from
+}
+async function gmailRPC(method,params){
+ const res=await fetch('/chatgpt_connectors/'+gmailConnector,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:crypto.randomUUID(),method,params})})
+ if(!res.ok)throw Error('Gmail unavailable. Check sign-in and access.')
+ const response=await res.json()
+ if(response.error||!response.result||response.result.isError)throw Error('Gmail did not confirm the request. Check Sent before retrying.')
+ return response.result
+}
+async function gmailAction(type,args){
+ const list=await gmailRPC('tools/list',{})
+ const tool=list.tools.find(x=>x.name===type||x.name.endsWith('gmail_'+type))
+ if(!tool)throw Error('Gmail action unavailable. Check connection permissions.')
+ return gmailRPC('tools/call',{name:tool.name,arguments:args})
+}
+function emailBill(i,reminder=false){
+ const b=store.invoices[i],c=store.clients.find(x=>x.id===b.contactId)
+ const subject=(reminder?'Payment reminder ':'Invoice ')+b.id+' · '+b.from
+ let sending=false
+ modal(privateStudio?'Review Gmail message':'Prepare email','<label>Recipient<input type=email id=dest required value="'+esc(c?.email||'')+'"></label><p>'+esc(subject)+'</p><textarea id=letter required></textarea><small>Inline invoice. Review the recipient, balance and payment link. No PDF attached.</small><button type=button id=copyLetter>Copy text</button>',privateStudio?'Send with Gmail':'Open email app',async()=>{
+  if(sending)throw Error('Already sending.')
+  const to=$('dest').value,content=$('letter').value
+  if(!privateStudio){
+   location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(content)
+   $('msg').textContent='Finish sending in your email app.'
+   return
+  }
+  if(!confirm('Send this message about '+b.id+' to '+to+' now?'))throw Error('Not sent.')
+  sending=true
+  const submit=$('form').querySelector('.dark')
+  submit.disabled=true;$('cancel').disabled=true;$('box').oncancel=e=>e.preventDefault()
+  try{
+   const result=await gmailAction('send_email',{to,subject,payload:{mime_type:'text/plain',charset:'UTF-8',body:{content}},response_fields:['id']})
+   if(!result.structuredContent?.id&&!result.content?.length)throw Error('Check Sent before retrying.')
+   $('msg').textContent='Gmail accepted the message to '+to+'.'
+  }finally{sending=false;submit.disabled=false;$('cancel').disabled=false;$('box').oncancel=null}
+ })
+ $('letter').value=invoiceText(b,reminder)
+ $('copyLetter').onclick=async()=>{try{await navigator.clipboard.writeText($('letter').value);$('copyLetter').textContent='Copied'}catch{$('letter').select()}}
+}
+if(privateStudio){
+ $('connectionBox').hidden=false
+ $('checkMail').onclick=async()=>{
+  try{
+   await gmailAction('get_profile',{})
+   $('mailState').textContent='Gmail connected'
+  }catch(e){$('mailState').textContent=e.message}
+ }
+}
+function moveInvoice(i){
+ const b=store.invoices[i],client=store.clients.find(x=>x.id===b.contactId)
+ const a=document.createElement('a')
+ a.download=b.id+'.cutline.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({invoice:b,email:client?.email||'',project:p.name})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('importBill').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+  if(file.size>40000)throw Error('Choose a single Cutline invoice file.')
+  const {invoice:b,email,project}=JSON.parse(await file.text())
+  if(typeof email!=='string'||(email&&!/^[^\s,;@]+@[^\s,;@]+$/.test(email))||![project,b.to,b.from,b.notes,b.description,b.id,b.issued,b.due,b.currency].every(x=>typeof x==='string')||!/^INV-\d{1,9}$/.test(b.id)||![b.issued,b.due].every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))||![b.total,b.paid].every(Number.isSafeInteger)||b.total<=0||b.paid<0||b.paid>b.total||!Intl.supportedValuesOf('currency').includes(b.currency))throw Error('Invalid invoice details.')
+  if(store.invoices.some(x=>x.id===b.id))throw Error('Invoice number already exists. No changes made.')
+  const link=hostedURL(b.link||'',b.id)
+  if(!confirm('Import '+b.id+' for '+b.to+' ('+email+'), total '+fmt(b.total,b.currency)+' into a new local project? Check payment links before sharing.'))return
+  const previous=JSON.stringify(store)
+  try{
+   let c=email&&store.clients.find(x=>x.email===email)
+   if(email&&!c){c={name:b.to,email,days:14,id:crypto.randomUUID()};store.clients.push(c)}
+   const job={name:project,fee:Math.min(10000000,b.total/100),margin:0,currency:b.currency,extra:0,rows:[],contactId:c?.id}
+   store.index=store.projects.push(job)-1
+   const invoice={...b,link,job:store.index,contactId:c?.id}
+   store.invoices.push(invoice);persistCRM();p=job;render();showBill(invoice)
+  }catch(err){store=JSON.parse(previous);p=store.projects[store.index];throw err}
+ }catch(err){$('msg').textContent=err.message}
 }
 
 render()
