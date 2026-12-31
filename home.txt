@@ -1,0 +1,34 @@
+<div id=home>
+<div id=vista>
+<header><a class=brand href="#home"><b><i><span></span></i>ReworkMeter</b></a>
+<nav><a href="#tools">What we offer</a><a href="#example">How it works</a><a href="#faq">FAQ</a></nav>
+<a class=launch href="#workspace">Open dashboard <span>↗</span></a></header>
+<div class=intro>
+<div class=eyebrow><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 10H21M7 10L11 4M14 10L18 4M10 13L14 15L10 17Z"/></svg> For AI video studios</div>
+<h1>What should you charge<br>for <em>one more edit?</em></h1>
+<p>Track AI credits and editing time on every take. See exactly what to charge for revisions to keep your profit on target.</p>
+<div class=actions><a class=launch href="#workspace">Explore dashboard <span>→</span></a><a class=ghost href="#example">See the math ↓</a></div>
+</div>
+<div class=glass>
+<div class=row><div><div class=filmname><span></span> Sundown &nbsp; / &nbsp; Sample film</div><strong>$800 project</strong> · 40% profit target</div><div class=price><small>Charge extra</small><output id=tryFee></output></div></div>
+<label for=tryCost>Cost of the next edit <output id=tryValue></output></label>
+<input id=tryCost type=range min=0 max=300 step=3 value=150>
+<div id=reason aria-live=polite></div>
+</div></div>
+<div class=story>
+<div id=tools>
+<div class=kicker>What we offer</div><h2>From first take to <em>final quote.</em></h2>
+<div class=offer>
+<div><div class=visual><div class=takes><span>Take 01 <strong>$45</strong></span><span>Take 02 <strong>$55</strong></span></div></div><h3>Track every attempt</h3><p>Log your AI spend and the minutes spent reviewing and fixing each take. Include rejected versions so their cost never disappears.</p></div>
+<div><div class=visual><div class=unit>Cost per approved shot<strong>$130</strong><div></div></div></div><h3>See what a shot costs</h3><p>We divide your total spend by the number of approved shots. Reopen one and the average updates immediately.</p></div>
+<div><div class=visual><div class=paper>Revision request <span>+ $100</span><hr>New project fee <span>$900</span></div></div><h3>Send a clear quote</h3><p>Estimate the next edit, then copy a client-ready draft. Your hourly rate, costs and profit stay off the quote.</p></div>
+</div></div>
+<div id=example><div><div class=kicker>How it works</div><h2>Why charge <em>$100?</em></h2><p>Imagine you agreed to make a video for $800. You want to keep 40% as profit, so you can spend up to $480. You've spent $390. That leaves $90 for changes.</p><p>The client wants an edit that costs you $150. After the edit, you'll have spent $540. To keep 40% of the final price, divide $540 by 0.60. That's $900, or $100 above the original fee.</p><a href="#workspace" class=launch>Open dashboard ↗</a></div>
+<div class=receipt><h3>Sundown / Launch film</h3><div>AI credits <strong>$140</strong></div><div>Review and corrections <strong>$240</strong></div><div>Other costs <strong>$10</strong></div><div>New edit <strong>$150</strong></div><div>New total cost <strong>$540</strong></div><div>Updated client price <strong>$900</strong></div></div></div>
+<div id=faq><h2>Common questions</h2>
+<details><summary>Can I use my own projects?</summary>Yes. Open the dashboard and select + Project. Enter your agreed fee, currency and desired profit percentage. Log the first take or import a CSV using the template.</details>
+<details><summary>Do I need to connect my AI tools?</summary>No. Enter the credits and price per thousand, or put a direct charge in Other. Nothing is pulled from your accounts.</details>
+<details><summary>Where does my work go?</summary>Projects stay in this browser on this device. Export the ledger before clearing browser data. The export covers attempts only, so keep a separate record of your contract terms.</details>
+</div><footer class=row>ReworkMeter · XLR8 <a href="#home">Back to top ↑</a></footer></div>
+</div>
+<div id=studio hidden>

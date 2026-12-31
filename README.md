@@ -3,7 +3,9 @@ Price the next AI video revision using the actual cost of previous work.
 
 [Open the interactive demo](https://praju006.github.io/ReworkMeter/) · [Sample CSV](sample.csv)
 
-Try moving the revision cost from $90 to $150. Watch the required fee change, then draft a client quote. No account required.
+Select **Explore dashboard** to open the studio. Select **Quote builder**. Try moving the revision cost from $90 to $150. Watch the required fee change, then draft a client quote. No account required.
+
+![Interactive introduction](home.png)
 
 ![ReworkMeter with illustrative production data](preview.png)
 
@@ -52,4 +54,3 @@ Pricing hypotheses: one free project, $19/month solo for recurring use and edita
 
 ## Run
 Open index.html, or use Node 22 and run node serve.cjs from this directory, then visit http://127.0.0.1:4570. Edit layout.txt or engine.js and run node build.cjs. Run node test.cjs for calculations. For browser tests, install playwright-core and Edge and run node browser.cjs while the local server is running.
-

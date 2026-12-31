@@ -13,22 +13,36 @@
 body{background:radial-gradient(ellipse 60% 42% at 50% 0,#dbedff,transparent),#f4f6f9;color:#141a29;--sub:#53617a;--line:#e6ebf2;font-family:"Segoe UI",system-ui,sans-serif}
 header:before{display:none}header{margin-top:6px;border-bottom:1px solid #d9e0eb}button,select{border-radius:30px;border-color:#e1e7f0;padding:10px 17px}i:before,i:after,i span{background:linear-gradient(#6ccaff,#1859f5)}i:before{background:#1649ce}i:after{background:#78caff}.dark{background:linear-gradient(#3688ff,#0756de);box-shadow:0 4px 12px #176af12e,inset 0 1px 2px #fff7}#type{color:#1c61cb}.hero{padding:10px 10px 18px;gap:0;background:white}.wallet{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 10% -2%,#bde6ff,transparent 48%),radial-gradient(ellipse at 90% 90%,#76c2ff,transparent 53%),linear-gradient(115deg,#68aaff,#286deb 61%,#3374f8);color:white;padding:28px 15px 48px;box-shadow:inset 0 0 2px 1px #ffffff80}.wallet:before,.wallet:after{content:'';position:absolute;z-index:-1;width:95%;height:140%;border-radius:50%;border:1px solid #fff4;box-shadow:0 -12px 60px #cdefff40,inset 3px 4px 32px #acd5ff77;bottom:-90%;transform:rotate(-18deg);left:25%}.wallet:after{left:-50%;bottom:-100%;transform:rotate(28deg)}.wallet h2{font-size:14px;font-weight:550;letter-spacing:.1px;text-shadow:0 1px 6px #063c9077}.wallet .money{font-size:clamp(37px,4vw,54px);line-height:1.28;font-weight:600;letter-spacing:-2px}.wallet .cap{font-size:14px;color:#fff}.wallet .badge{display:inline-grid;place-items:center;position:absolute;left:16px;top:16px;background:#ffffff38;border:1px solid #ffffff59;height:34px;width:34px;border-radius:50%}.legend{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-29px;background:transparent;align-items:start;gap:4px}.legend>div{display:flex;flex-direction:column;border:none;gap:1px;padding:0}.legend .coin{display:grid;place-items:center;box-shadow:0 3px 10px #163a6e12,inset 0 0 0 1px #ffffff88;border-radius:50%;height:55px;width:55px;border:4px solid white;background:var(--tint);color:var(--tone);margin-bottom:6px}.legend small:before{display:none}.legend span{font-size:18px}.hero .foot{padding:14px 4px 0;margin:16px 12px 0}.hero .foot small{font-size:13px}.sim{background:#fffeff}.pill{background:#eaf5ff;color:#105bc4}#verdict.warn{background:linear-gradient(118deg,#f1f7ff,#deecff);color:#14458c}.num{letter-spacing:-1px}#slider::-webkit-slider-thumb{background:#136cf3}#extra{background:#f3f6fc}.hero .legend small{text-align:center;font-size:13px}.costline{margin:14px 18px 0;display:flex;height:6px;border-radius:12px;overflow:hidden;gap:3px}.costline div{width:var(--size);background:var(--tone);transition:width .4s}.wrap{border-radius:13px}th{background:#f5f7fa}article{box-shadow:0 5px 24px #172f5508}h1{letter-spacing:-1.5px;font-weight:630}#nameplate{overflow-wrap:anywhere}.sim .row{gap:8px}@media(max-width:580px){.legend{grid-template-columns:1fr 1fr}.legend>div:nth-child(n+3){margin-top:9px}.hero .foot{justify-content:center}.hero .legend span{font-size:16px}.wallet .badge{display:none}.wallet{padding-inline:4px}.hero .foot small{font-size:12px}.sim{gap:14px}#projects{max-width:52vw}.sim label{font-size:12px}}
 </style>
-<header><b><i><span></span></i>ReworkMeter</b><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
-<main><div class=row><div><small id=type></small><h1 id=nameplate></h1><small id=terms></small></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button></nav></div><div id=msg role=status></div>
-<section><article class=hero id=summary></article>
-<article class=sim><div class=row><h2>Revision simulator</h2><span class=pill id=current></span></div>
+<!--HOME--><header><a class=brand href="#home" title="Back to homepage"><b><i><span></span></i>ReworkMeter</b></a><nav><select id=projects aria-label="Projects"></select><button onclick="project(true)">＋ Project</button></nav></header>
+<aside><div class=sideLabel>Studio</div>
+<a href="#workspace"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Overview</a>
+<a href="#history"><svg viewBox="0 0 24 24"><path d="M3 5H21V19H3ZM3 10H21M3 15H21M9 5V19"/></svg>Work history</a>
+<a href="#pricing"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H13"/></svg>Quote builder</a>
+<div class=sideLabel>Resources</div><a href="#example" class=resource>How it works ↗</a><a href="#faq" class=resource>Help & FAQ ↗</a>
+<div class=sidefoot><strong>Local workspace</strong><br>Saved on this browser only.</div></aside>
+<main><div class=row><div><small id=type></small><h1 id=nameplate></h1></div><nav><button id=reset>Reset sample</button><button onclick="project(false)">Edit contract</button><button class=dark onclick="entry()">＋ Log work</button></nav></div><div id=msg role=status></div>
+<div id=overviewView>
+<div id=summary></div>
+<div class=analytics>
+<article><div class=row><h2>Where the money went</h2><small id=attempts></small></div><div id=breakdown></div></article>
+<article class=next><div class=row><h2>Next revision</h2><a href="#pricing">Edit estimate ↗</a></div><p id=hint></p><div id=quick></div><a class=launch href="#pricing">Build a quote →</a></article>
+</div>
+<div class="row recent"><h2>Recent takes</h2><a href="#history">View work history →</a></div><div id=takes></div>
+</div>
+<div id=pricingView hidden><div class=analytics>
+<article class=sim><div class=row><h2>Price the next edit</h2><span class=pill id=current></span></div>
 <div class=row><label for=extra id=currency>Estimated cost</label><input id=extra type=number min=0 max=10000000 step=.01></div>
 <input type=range id=slider aria-label="Revision cost" min=0 step=1>
 <div class=row><small id=available></small><small id=margin></small></div>
 <div id=verdict></div><div class=row><button onclick="repeat()">Use last round</button><button class=dark id=quote onclick="quote()">Draft quote</button></div>
-</article></section>
-<article><div class=row><h2>Production ledger</h2><nav><button onclick="template()">CSV template</button><button onclick="document.getElementById('file').click()">Import CSV</button><input type=file hidden accept=".csv" id=file><button onclick="download()">Export</button><button class=dark onclick="entry()">＋ Log work</button></nav></div>
+</article><article><h2>How your quote adds up</h2><p id=terms></p><div id=math></div></article></div></div>
+<article id=historyView hidden><div class=row><h2>Work history</h2><nav><button onclick="template()">CSV template</button><button onclick="document.getElementById('file').click()">Import CSV</button><input type=file hidden accept=".csv" id=file><button onclick="download()">Export</button></nav></div>
 <p id=note></p><div class=wrap><table><thead><tr><th>Event</th><th>Deliverable</th><th>Round</th><th>Source</th><th>Outcome</th><th>AI spend</th><th>Review + fixes</th><th>Total</th><th>Details</th></tr></thead><tbody id=rows></tbody></table></div>
 <details><summary>Cost rules and import format</summary>
 One row per attempt. Use the template headers and unique event IDs. Import appends all rows or none. Use the project currency throughout. Direct usage charges can go in Other with zero credits. Allocate any plan costs only once. Time is in minutes, with one hourly cost per event. For mixed roles, add separate rows.
-<p>For each title, the last event in the highest round sets acceptance. Log a new Review event to reopen an accepted shot. Cost per accepted deliverable divides all logged costs, including pending work, by accepted titles. Rejected costs are already included. The scenario is hypothetical and never changes the ledger.</p>
+<p>For each title, the last event in the highest round sets acceptance. Log a new Review event to reopen an accepted shot. Cost per approved shot divides all logged costs, including pending work, by accepted titles. Rejected costs are already included. The scenario is hypothetical and never changes the ledger.</p>
 Minimum extra fee restores the target margin across the entire project including earlier overruns. It is an internal calculation. Verify scope with your client before quoting.</details></article>
-<footer>Local workspace · Saved in this browser only. Export your records before clearing site data. Sample figures are illustrative.</footer></main>
+<footer>Local workspace · Saved in this browser only. Export your records before clearing site data. Sample figures are illustrative.</footer></main></div>
 <dialog id=box><form id=form></form></dialog>
 <script>
 /*ENGINE*/
@@ -46,11 +60,10 @@ function render(){
  save()
  $('projects').innerHTML=store.projects.map((x,i)=>'<option value="'+i+'" '+(i===store.index?'selected':'')+'>'+esc(x.name)+'</option>').join('')
  $('nameplate').textContent=p.name;$('type').textContent=p.demo?'SAMPLE PROJECT':'FIXED FEE PROJECT'
- $('terms').textContent=p.currency+' '+money(R.price)+' fixed fee  /  '+p.margin+'% target margin  /  '+money(R.budget)+' cost ceiling'
- let parts=[['ai','AI credits','#175ce0','#dfeaff','M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22'],['review','Review','#00816e','#c6f8e8','M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 0-6 0a3 3 0 1 0 6 0'],['correction','Corrections','#834bd5','#efddff','M4 16L16 4Q20 1 21 7L9 19L3 21ZM14 6L19 11M14 20H21'],['other','Other','#ba5b16','#ffebcb','M3 6H21V19H3ZM3 10H21M7 15H10']]
- const icon=d=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
- $('summary').innerHTML='<div class=wallet><span class=badge>'+icon('M5 17L10 12L13 15L20 7M14 7H20V13')+'</span><h2>Total production cost</h2><div class=money>'+money(R.parts.total)+'</div><div class=cap>'+R.accepted+' / '+R.count+' accepted</div></div><div class=legend>'+parts.map(([k,t,c,b,d])=>'<div><span class=coin style="--tone:'+c+';--tint:'+b+'">'+icon(d)+'</span><small>'+t+'</small><span>'+money(R.parts[k])+'</span></div>').join('')+'</div><div class=costline>'+parts.map(([k,t,c])=>'<div title="'+t+'" style="--tone:'+c+';--size:'+R.parts[k]*100/(R.parts.total||1)+'%"></div>').join('')+'</div><div class="row foot"><small>'+(R.unit===null?'Awaiting approval':money(R.unit)+' per accepted deliverable')+'</small><small>'+money(R.rejected)+' on rejected attempts</small></div>'
- $('currency').textContent='Estimated revision cost · '+p.currency
+ $('terms').textContent=p.currency+' '+money(R.price)+' fixed fee  /  '+p.margin+'% target margin  /  '+money(R.budget)+' spending limit'
+ $('hint').textContent=p.rows.length?'You have spent '+money(R.parts.total)+' of your '+money(R.price)+' fee. Adjust the next edit cost below to see what to charge, then draft a quote.':'Start by logging the cost of a take in Work history below, or import your CSV.'
+ overview()
+ $('currency').textContent='Estimated cost of this edit · '+p.currency
  $('slider').max=Math.max(100,Math.ceil(p.fee/2),Math.ceil(p.extra));$('extra').value=p.extra;scenario()
  $('rows').innerHTML=p.rows.map((r,i)=>'<tr>'+[r.id,r.deliverable,r.round,r.source].map(x=>'<td>'+esc(x)+'</td>').join('')+'<td><span class="tag '+(r.outcome==='Rejected'?'warn':'')+'">'+r.outcome+'</span></td><td>'+money(costs(r).ai)+'</td><td>'+r.review+' + '+r.correction+' min</td><td>'+money(costs(r).total)+'</td><td><button onclick="entry('+i+')">Edit</button></td></tr>').join('')
  $('note').textContent=p.rows.length?[...R.rounds].sort((a,b)=>a[0]-b[0]).map(([k,v])=>'Round '+k+' · '+money(v)).join('　 /　 '):'Log your first attempt or import a CSV.'
@@ -58,12 +71,13 @@ function render(){
 function scenario(){
  if(!$('extra').checkValidity()||!$('extra').value){$('quote').disabled=true;$('verdict').textContent='Enter a valid cost.';return}
  $('quote').disabled=false;p.extra=+$('extra').value;save();$('slider').value=p.extra
- $('available').textContent=money(Math.abs(R.headroom))+(R.headroom>=0?' available':' over target')
- $('margin').textContent='Projected margin '+((R.price-R.projected)*100/R.price).toFixed(2)+'%'
+ updateQuote()
+ $('available').textContent=money(Math.abs(R.headroom))+(R.headroom>=0?' left to spend':' over target')
+ $('margin').textContent='Profit without extra fee '+((R.price-R.projected)*100/R.price).toFixed(2)+'%'
  $('verdict').className=R.quote?'tag warn':'tag'
  $('slider').style.background='linear-gradient(90deg,#1772f8 '+p.extra*100/$('slider').max+'%,#e3e6f8 0)'
  $('current').textContent='Current margin '+((R.price-R.parts.total)*100/R.price).toFixed(2)+'%'
- $('verdict').innerHTML=R.quote?'<span class=num>+ '+money(R.quote)+'</span>Minimum fee increase to keep a '+p.margin+'% margin.':'<span class=num>'+money(R.budget-R.projected)+'</span>Remaining cost allowance after this revision.'
+ $('verdict').innerHTML=R.quote?'<span class=num>+ '+money(R.quote)+'</span>Charge this much extra to keep a '+p.margin+'% margin.':'<span class=num>'+money(R.budget-R.projected)+'</span>Remaining cost allowance after this revision.'
 
 }
 $('extra').oninput=scenario;$('slider').oninput=()=>{$('extra').value=$('slider').value;scenario()}
@@ -94,6 +108,6 @@ $('file').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!
 function exportFile(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function template(){exportFile(sampleText,'sample.csv')}
 function download(){exportFile(csv(p.rows),'production.csv')}
+/*STUDIO*/
 render()
-</script></html>
-
+/*SCENE*/</script></html>
